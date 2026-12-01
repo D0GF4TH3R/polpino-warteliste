@@ -2,7 +2,7 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 document.documentElement.classList.add('js');
 
 /* Polpino Deutschland (polpino.de), übernommen aus start/seite.js von polpino.ch am 01.12.2026: Beispiele für Deutschland, Bildpfade auf assets/img.
-   Polpino Startseite «acht Arme»: Auftritt der Figur, acht Arme mit Origami-Overlay (Handy) oder Bühne (Desktop).
+   Polpino Startseite „acht Arme“: Auftritt der Figur, acht Arme mit Origami-Overlay (Handy) oder Bühne (Desktop).
    Ohne Skript oder mit reduzierter Bewegung bleibt alles sichtbar und ruhig: Die Klasse bewegt setzt nur
    die erste Zeile dieser Datei. Fällt die Datei aus, gilt der ruhige Zustand. */
 (function () {
@@ -52,12 +52,12 @@ document.documentElement.classList.add('js');
   /* 2. Die acht Arme: einzige Datenquelle für Overlay (Handy) und Bühne (Desktop). Reihenfolge = Knöpfe data-arm 0 bis 7.
      Kachelwort und Icon stehen im HTML (sichtbar auch ohne Skript), alles andere hier.
      du: deine Nachricht (darf fehlen) · foto: Briefbild in deiner Blase · sprache: Dauer, dann zeigt das Overlay eine Sprachnachricht statt du · ack: Polpinos Antwort
-     laeuft / danach: Statuszeile während und nach dem Anruf · fett + rest: Ergebnis · karte: «Termin zum Antippen»
-     kalcheck: Zeile «Kalender geprüft» vor dem Anruf · anruf: Anrufbildschirm im Papierhandy, Ablehnen wird gedrückt
-     frage + ja (+ nein): Schluss als Frage mit Knöpfen statt «Alles paletti.» · kurz: Wortlaut der Bühne am Desktop */
+     laeuft / danach: Statuszeile während und nach dem Anruf · fett + rest: Ergebnis · karte: „Termin zum Antippen“
+     kalcheck: Zeile „Kalender geprüft“ vor dem Anruf · anruf: Anrufbildschirm im Papierhandy, Ablehnen wird gedrückt
+     frage + ja (+ nein): Schluss als Frage mit Knöpfen statt „Alles paletti.“ · kurz: Wortlaut der Bühne am Desktop */
   var ARME = [
     { titel: 'Termin holen', unter: 'Sprachnachricht genügt. Polpino schaut in deinen Kalender und bucht, wo du frei hast.',
-      sprache: '0:06', kalcheck: 'Dein Kalender: Dienstagvormittag frei', du: '«Zahnarzt nächste Woche, am liebsten vormittags.»', ack: 'Verstanden: «Zahnarzt nächste Woche, am liebsten vormittags.» Ich schau in deinen Kalender und ruf an.',
+      sprache: '0:06', kalcheck: 'Dein Kalender: Dienstagvormittag frei', du: '„Zahnarzt nächste Woche, am liebsten vormittags.“', ack: 'Verstanden: „Zahnarzt nächste Woche, am liebsten vormittags.“ Ich schau in deinen Kalender und ruf an.',
       laeuft: 'Ruft Praxis Dr. Weber an', fett: 'Dienstag 10:30', rest: 'bei Dr. Weber. Da hast du frei, also hab ich zugesagt.', karte: 'Di 10:30, Zahnarzt Dr. Weber',
       kurz: { anhang: 'Sprachnachricht, 0:06', status: 'Polpino schaut in deinen Kalender und ruft die Praxis an', ergebnis: 'Dienstag 10:30 bei Dr. Weber. Da hast du frei, also hab ich zugesagt. Der Termin zum Antippen kommt gleich.' } },
     { titel: 'Verschieben und absagen', unter: 'Der Anruf, den niemand gern macht.',

@@ -43,7 +43,7 @@ Jede Stelle mit der Nummer trägt zusätzlich den Kommentar `<!-- NUMMER_DE: hie
 | `[QR-CODE DE]` | `beta.html` | QR-Code als SVG zum wa.me-Link (Vorlage: `qr-bild` in polpino.ch/beta.html) |
 | `[Straße Hausnummer]`, `[PLZ]` | `impressum.html` | Anschrift der UG |
 | `[Vorname Nachname]` | `impressum.html` | Geschäftsführer der UG |
-| `[040 …]` | `impressum.html` | Telefonnummer |
+| `[Telefonnummer der UG …]` | `impressum.html` | Telefonnummer der UG mit Mensch (optional), nicht die Polpino-Nummer |
 | `[Nummer]` | `impressum.html` | HRB-Nummer beim Amtsgericht Hamburg |
 | `[DE…]`, `[Zeile streichen, falls keine vorhanden]` | `impressum.html` | USt-IdNr. oder ganze Zeile streichen |
 | `[Anschrift]` | `datenschutz.html` | Anschrift der UG |
