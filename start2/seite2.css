@@ -85,18 +85,23 @@ html.bewegt .lauf.im-lauf .buehne > .blase, html.bewegt .lauf.im-lauf .buehne > 
 
 /* Die vier Schritte: jeder Schritt zieht durch die Mitte, dort steht Polpino im passenden Bild */
 .schritte-block { padding-top: 56px; padding-bottom: 64px; border-top: 1px solid var(--linie); }
-html.bewegt .schritte-block { padding-top: 14svh; padding-bottom: 34svh; border-top: 0; }
+html.bewegt .schritte-block { padding-top: 14svh; padding-bottom: 52svh; border-top: 0; }
 .schritte { display: grid; gap: 18px; margin-top: 28px; counter-reset: s; }
 html.bewegt .schritte { gap: 0; margin-top: 0; }
-.schritte li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: s; transition: opacity .3s ease-out; }
-html.bewegt .schritte li { padding: 21svh 0; opacity: .28; }
+.schritte li { counter-increment: s; transition: opacity .3s ease-out; }
+.schritte li > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+.schritte li > div > * { grid-column: 2; }
+/* Der Titel des laufenden Schritts klebt fest, bis der nächste ihn von unten wegschiebt (66, Abschnitt 16) */
+html.bewegt .schritte li { min-height: 74svh; opacity: .28; }
+html.bewegt .schritte li:last-child { min-height: 62svh; }
+html.bewegt .schritte li > div { position: sticky; top: 38svh; padding: 10px 0 14px; }
 html.bewegt .schritte li.an { opacity: 1; }
-.schritte li::before { content: counter(s); width: 30px; height: 30px; border: 1.5px solid var(--rauchblau); border-radius: 999px; display: grid; place-items: center; font-family: var(--serif); font-weight: 800; font-size: 15px; color: var(--rauchblau); }
+.schritte li > div::before { grid-column: 1; grid-row: 1 / span 2; content: counter(s); width: 30px; height: 30px; border: 1.5px solid var(--rauchblau); border-radius: 999px; display: grid; place-items: center; font-family: var(--serif); font-weight: 800; font-size: 15px; color: var(--rauchblau); }
 .schritte b { display: block; font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 1.2; }
 html.bewegt .schritte b { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.12; margin-bottom: 6px; }
 .schritte span { color: var(--leise); font-size: 16px; }
 html.bewegt .schritte span { font-size: 18px; display: block; max-width: 34ch; }
-html.bewegt .schritte li::before { margin-top: 4px; }
+html.bewegt .schritte li > div::before { margin-top: 4px; }
 .chat { width: min(100%, 380px); min-height: 118px; display: grid; }
 html.bewegt .lauf .chat { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); min-height: 112px; align-content: start; }
 /* Ohne Bewegung (ohne Skript, reduzierte Bewegung): Auftakt und Bühne oben, die Schritte mit dem ganzen Chat darunter */
@@ -232,7 +237,9 @@ html.js.bewegt .zettel-ruf:not(.an) { opacity: 0; }
   html.bewegt .lauf .buehne { width: min(66%, 270px, 34svh); margin-bottom: 0; }
   html.bewegt .lauf .chat { position: static; transform: none; min-height: 104px; }
   html.bewegt .schritte-block { padding-top: 6svh; padding-bottom: 20svh; }
-  html.bewegt .schritte li { padding: 16svh 0; }
+  html.bewegt .schritte li { min-height: 58svh; }
+  html.bewegt .schritte li:last-child { min-height: 48svh; }
+  html.bewegt .schritte li > div { top: var(--oben, 50svh); padding-top: 22px; background: var(--papier) url("../start/img/papier.webp"); background-size: 256px; background-blend-mode: multiply; }
   html.bewegt .schritte b { font-size: 22px; } html.bewegt .schritte span { font-size: 16px; }
   .blase { font-size: 13px; max-width: 190px; padding: 8px 11px; }
   .blase-du { right: -6%; top: -2%; } .blase-p { left: -6%; bottom: -4%; }

@@ -100,7 +100,7 @@
   /* ---------- 0 und 1. Auftakt und Auftrag am Scrollrad (66, Abschnitt 15) ----------
      Eine Bühne für beides. Beim Laden faltet sich der Zettel zu Polpino (auftakt.bin). Danach hängt die Bühne am Scrollrad:
      lauf.bin ist ein durchgehender Film von Polpino aus dem Auftakt über Brief, Kalender und Telefonat bis zu den Sternen.
-     Die Schlüsselbilder (data-teile am Film, sonst gleich verteilt) stehen genau dann, wenn der Auftakt oder ein Schritt in der Mitte steht. */
+     Die Schlüsselbilder (data-teile am Film, sonst gleich verteilt) gehören zu den vier Schritten, deren Titel nacheinander oben kleben. */
   (function () {
     var b = document.getElementById('b-auftakt'), abschnitt = document.getElementById('film');
     var schritte = Array.prototype.slice.call(document.querySelectorAll('#schritte li'));
@@ -109,7 +109,6 @@
     if (!bewegt) { schritte.forEach(function (li) { li.classList.add('an'); }); chat.forEach(function (d) { d.classList.add('an'); }); return; }
     var zettel = document.getElementById('zettel-text'), du = document.getElementById('blase-du'), p = document.getElementById('blase-p');
     var lage = document.getElementById('lage'), lageText = lage.querySelector('span'), rechts = document.getElementById('lauf-rechts');
-    var kopf = document.getElementById('auftakt');
     var fa = film(b.getAttribute('data-film')), fl = film(b.getAttribute('data-lauf'));
     var LAMPE = 85 / 120; /* ab diesem Anteil ist die Lampe grün (Bild 85 von 121 im Clip) */
     var auftaktLaeuft = false, laufBereit = false, wartet = false, letzterSchritt = -2, letztesBild = -1, teile = null;
@@ -141,22 +140,29 @@
       b._auftakt++; b._lauf = (b._lauf || 0) + 1; auftaktLaeuft = false; endstand();
     }
 
-    /* Wo steht der Leser? Fokuslinie: Mitte des Fensters, am Handy die Mitte unter der klebenden Bühne. */
-    function fokus() {
-      var h = window.innerHeight, einspaltig = rechts.getBoundingClientRect().width > abschnitt.getBoundingClientRect().width * 0.8;
-      if (!einspaltig) return h / 2;
-      var unten = rechts.offsetHeight; return unten + (h - unten) / 2;
+    /* Die Titel der Schritte kleben fest (CSS sticky), bis der nächste sie wegschiebt (66, Abschnitt 16).
+       Anker k = Scrollstand, an dem Titel k oben ankommt. Solange Titel k klebt, spielt Polpino die Szene zu Schritt k
+       (Übergang vom Schlüsselbild k-1 zu k) und hält das Schlüsselbild, bis der nächste Titel kommt. */
+    function einspaltig() { return rechts.getBoundingClientRect().width > abschnitt.getBoundingClientRect().width * 0.8; }
+    function oben() { /* am Handy kleben die Titel unter der klebenden Bühne */
+      var v = einspaltig() ? rechts.offsetHeight + 'px' : '';
+      if (abschnitt.style.getPropertyValue('--oben') !== v) abschnitt.style.setProperty('--oben', v);
     }
     function anker() {
-      var y = window.pageYOffset, f = fokus(), l = [kopf].concat(schritte.map(function (li) { return li.firstElementChild; }));
-      return l.map(function (el, k) { var r = el.getBoundingClientRect(), a = y + r.top + r.height / 2 - f; return k === 0 ? Math.max(0, a) : a; });
+      var y = window.pageYOffset, l = schritte.map(function (li) {
+        var d = li.firstElementChild, top = parseFloat(getComputedStyle(d).top) || 0;
+        return y + li.getBoundingClientRect().top - top;
+      });
+      var letzte = schritte[schritte.length - 1];
+      l.push(y + letzte.getBoundingClientRect().bottom - letzte.firstElementChild.offsetHeight - (parseFloat(getComputedStyle(letzte.firstElementChild).top) || 0));
+      return l; /* l[k] = Ankunft von Titel k+1, l[n] = der letzte Titel wird weggeschoben */
     }
     function glatt(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
     function rolle() {
       wartet = false;
-      var y = window.pageYOffset, a = anker(), k, s = -1, best = Infinity;
-      /* Schritt: der Anker, der dem Leser am nächsten ist; vor der halben Strecke zu Schritt 1 gilt noch der Auftakt */
-      if (y >= a[0] + (a[1] - a[0]) * 0.5) for (k = 1; k < a.length; k++) if (Math.abs(y - a[k]) < best) { best = Math.abs(y - a[k]); s = k - 1; }
+      oben();
+      var y = window.pageYOffset, a = anker(), k, s = -1;
+      for (k = 0; k < schritte.length; k++) if (y >= a[k] - 2) s = k;
       if (s !== letzterSchritt) {
         letzterSchritt = s;
         schritte.forEach(function (li, i) { li.classList.toggle('an', i === s); });
@@ -164,14 +170,12 @@
         abschnitt.classList.toggle('im-lauf', s >= 0);
       }
       if (!laufBereit) return;
-      /* Bild: zwischen zwei Ankern läuft der Übergang, an den Ankern selbst steht das Schlüsselbild kurz still */
+      /* Bild: während Titel s klebt, läuft der Übergang ins Schlüsselbild s+1 und steht dann bis zum nächsten Titel still */
       var bild;
-      if (y <= a[0]) bild = teile[0];
-      else if (y >= a[a.length - 1]) bild = teile[teile.length - 1];
+      if (s < 0) bild = teile[0];
       else {
-        for (k = 0; k < a.length - 1 && y > a[k + 1]; k++);
-        var t = (y - a[k]) / Math.max(1, a[k + 1] - a[k]);
-        bild = Math.round(teile[k] + glatt((t - 0.14) / 0.72) * (teile[k + 1] - teile[k]));
+        var t = (y - a[s]) / Math.max(1, a[s + 1] - a[s]);
+        bild = Math.round(teile[s] + glatt((t - 0.04) / 0.62) * (teile[s + 1] - teile[s]));
       }
       if (bild > 0) abbrechen();
       if (auftaktLaeuft) return; /* oben, solange sich der Zettel noch faltet */
@@ -195,7 +199,7 @@
       if (obenBeimLaden && window.pageYOffset < 40) ablauf(); else endstand();
       setTimeout(laufLaden, obenBeimLaden ? 600 : 0);
     }, function () { wurzel.classList.remove('bewegt'); });
-    b.addEventListener('click', function () { if (fa.n && letzterSchritt < 0 && window.pageYOffset <= (anker()[0] + 40)) { letztesBild = -1; ablauf(); } });
+    b.addEventListener('click', function () { if (fa.n && letzterSchritt < 0 && window.pageYOffset < 40) { letztesBild = -1; ablauf(); } });
     window.addEventListener('scroll', anstoss, { passive: true });
     window.addEventListener('resize', anstoss);
     rolle();
