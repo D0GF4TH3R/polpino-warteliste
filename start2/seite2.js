@@ -97,66 +97,105 @@
     io.observe(el);
   }
 
-  /* ---------- 0. Auftakt ---------- */
+  /* ---------- 0 und 1. Auftakt und Auftrag am Scrollrad (66, Abschnitt 15) ----------
+     Eine Bühne für beides. Beim Laden faltet sich der Zettel zu Polpino (auftakt.bin). Danach hängt die Bühne am Scrollrad:
+     lauf.bin ist ein durchgehender Film von Polpino aus dem Auftakt über Brief, Kalender und Telefonat bis zu den Sternen.
+     Die Schlüsselbilder (data-teile am Film, sonst gleich verteilt) stehen genau dann, wenn der Auftakt oder ein Schritt in der Mitte steht. */
   (function () {
-    var b = document.getElementById('b-auftakt');
-    if (!b || !bewegt) return;
+    var b = document.getElementById('b-auftakt'), abschnitt = document.getElementById('film');
+    var schritte = Array.prototype.slice.call(document.querySelectorAll('#schritte li'));
+    var chat = Array.prototype.slice.call(document.querySelectorAll('#chat > div'));
+    if (!b || !abschnitt) return;
+    if (!bewegt) { schritte.forEach(function (li) { li.classList.add('an'); }); chat.forEach(function (d) { d.classList.add('an'); }); return; }
     var zettel = document.getElementById('zettel-text'), du = document.getElementById('blase-du'), p = document.getElementById('blase-p');
-    var lage = document.getElementById('lage'), lageText = lage.querySelector('span');
-    var f = film(b.getAttribute('data-film')), lauf = 0;
+    var lage = document.getElementById('lage'), lageText = lage.querySelector('span'), rechts = document.getElementById('lauf-rechts');
+    var kopf = document.getElementById('auftakt');
+    var fa = film(b.getAttribute('data-film')), fl = film(b.getAttribute('data-lauf'));
     var LAMPE = 85 / 120; /* ab diesem Anteil ist die Lampe grün (Bild 85 von 121 im Clip) */
+    var auftaktLaeuft = false, laufBereit = false, wartet = false, letzterSchritt = -2, letztesBild = -1, teile = null;
+
+    function endstand() { du.classList.remove('an'); p.classList.add('an'); lage.classList.add('an', 'gruen'); lageText.textContent = 'Alles paletti'; zettel.style.opacity = '0'; }
     function ablauf() {
-      var meins = ++lauf;
+      var meins = (b._auftakt = (b._auftakt || 0) + 1);
+      auftaktLaeuft = true;
       du.classList.remove('an'); p.classList.remove('an'); lage.classList.remove('an', 'gruen');
       zettel.style.opacity = '1';
-      zeige(b, f, 0);
-      setTimeout(function () { if (meins === lauf) du.classList.add('an'); }, 500);
+      zeige(b, fa, 0);
+      setTimeout(function () { if (meins === b._auftakt) du.classList.add('an'); }, 500);
       setTimeout(function () {
-        if (meins !== lauf) return;
-        spiele(b, f, 12, function (i) {
-          var a = i / (f.n - 1);
+        if (meins !== b._auftakt) return;
+        spiele(b, fa, 12, function (i) {
+          var a = i / (fa.n - 1);
           if (a > 0.03) zettel.style.opacity = '0';
-          if (a > 0.47) { lage.classList.add('an'); lageText.textContent = a >= LAMPE ? 'Gespräch läuft' : 'Polpino wählt'; }
+          if (a > 0.47) { lage.classList.add('an'); lageText.textContent = a >= LAMPE ? (englisch ? 'On the call' : 'Gespräch läuft') : (englisch ? 'Polpino is dialling' : 'Polpino wählt'); }
           if (a >= LAMPE) lage.classList.add('gruen');
         }, function () {
-          setTimeout(function () { if (meins === lauf) { du.classList.remove('an'); p.classList.add('an'); lageText.textContent = 'Alles paletti'; } }, 1300);
+          auftaktLaeuft = false;
+          setTimeout(function () { if (meins === b._auftakt) { du.classList.remove('an'); p.classList.add('an'); lageText.textContent = 'Alles paletti'; } }, 1300);
         });
       }, 1500);
     }
-    f.laden().then(function () { return f.bild(0); }).then(ablauf, function () { wurzel.classList.remove('bewegt'); });
-    b.addEventListener('click', function () { if (f.n) ablauf(); });
-  })();
-
-  /* ---------- 1. Ein Auftrag am Scrollrad ---------- */
-  (function () {
-    var abschnitt = document.getElementById('film'), b = document.getElementById('b-film');
-    if (!abschnitt || !b) return;
-    var schritte = Array.prototype.slice.call(document.querySelectorAll('#schritte li'));
-    var chat = Array.prototype.slice.call(document.querySelectorAll('#chat > div'));
-    var balken = document.getElementById('fortschritt');
-    if (!bewegt) { schritte.forEach(function (li) { li.classList.add('an'); }); return; }
-    var fs = b.getAttribute('data-filme').split(' ').map(film), geladen = false, wartet = false, letzter = -1;
-    function setze(s) {
-      if (s === letzter) return;
-      letzter = s;
-      schritte.forEach(function (li, k) { li.classList.toggle('an', k <= s); });
-      chat.forEach(function (d, k) { d.classList.toggle('an', k === s); });
-      b.classList.toggle('fertig', s === 3);
+    /* Bricht den Auftakt ab, sobald gescrollt wird: der Lauf übernimmt die Bühne. */
+    function abbrechen() {
+      if (!auftaktLaeuft) return;
+      b._auftakt++; b._lauf = (b._lauf || 0) + 1; auftaktLaeuft = false; endstand();
     }
+
+    /* Wo steht der Leser? Fokuslinie: Mitte des Fensters, am Handy die Mitte unter der klebenden Bühne. */
+    function fokus() {
+      var h = window.innerHeight, einspaltig = rechts.getBoundingClientRect().width > abschnitt.getBoundingClientRect().width * 0.8;
+      if (!einspaltig) return h / 2;
+      var unten = rechts.offsetHeight; return unten + (h - unten) / 2;
+    }
+    function anker() {
+      var y = window.pageYOffset, f = fokus(), l = [kopf].concat(schritte.map(function (li) { return li.firstElementChild; }));
+      return l.map(function (el, k) { var r = el.getBoundingClientRect(), a = y + r.top + r.height / 2 - f; return k === 0 ? Math.max(0, a) : a; });
+    }
+    function glatt(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
     function rolle() {
       wartet = false;
-      var r = abschnitt.getBoundingClientRect(), weg = r.height - window.innerHeight;
-      var p = weg > 0 ? Math.max(0, Math.min(1, -r.top / weg)) : 0;
-      var s = Math.min(3, Math.floor(p * 4)), q = p * 4 - s;
-      setze(s);
-      balken.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-      if (geladen && s < 3 && fs[s].n) zeige(b, fs[s], Math.round(Math.min(1, q / 0.85) * (fs[s].n - 1)));
+      var y = window.pageYOffset, a = anker(), k, s = -1, best = Infinity;
+      /* Schritt: der Anker, der dem Leser am nächsten ist; vor der halben Strecke zu Schritt 1 gilt noch der Auftakt */
+      if (y >= a[0] + (a[1] - a[0]) * 0.5) for (k = 1; k < a.length; k++) if (Math.abs(y - a[k]) < best) { best = Math.abs(y - a[k]); s = k - 1; }
+      if (s !== letzterSchritt) {
+        letzterSchritt = s;
+        schritte.forEach(function (li, i) { li.classList.toggle('an', i === s); });
+        chat.forEach(function (d, i) { d.classList.toggle('an', i === s); });
+        abschnitt.classList.toggle('im-lauf', s >= 0);
+      }
+      if (!laufBereit) return;
+      /* Bild: zwischen zwei Ankern läuft der Übergang, an den Ankern selbst steht das Schlüsselbild kurz still */
+      var bild;
+      if (y <= a[0]) bild = teile[0];
+      else if (y >= a[a.length - 1]) bild = teile[teile.length - 1];
+      else {
+        for (k = 0; k < a.length - 1 && y > a[k + 1]; k++);
+        var t = (y - a[k]) / Math.max(1, a[k + 1] - a[k]);
+        bild = Math.round(teile[k] + glatt((t - 0.14) / 0.72) * (teile[k + 1] - teile[k]));
+      }
+      if (bild > 0) abbrechen();
+      if (auftaktLaeuft) return; /* oben, solange sich der Zettel noch faltet */
+      if (bild !== letztesBild) {
+        var zurueck = bild < letztesBild; letztesBild = bild;
+        zeige(b, fl, bild);
+        for (k = 1; k <= 4; k++) fl.bild(Math.max(0, Math.min(fl.n - 1, bild + (zurueck ? -k : k))));
+      }
     }
     function anstoss() { if (!wartet) { wartet = true; requestAnimationFrame(rolle); } }
-    setze(0);
-    sichtbar(abschnitt, '150% 0px', true, function () {
-      Promise.all(fs.map(function (f) { return f.laden(); })).then(function () { geladen = true; rolle(); }, function () {});
-    });
+
+    function laufLaden() {
+      fl.laden().then(function () {
+        var d = (b.getAttribute('data-teile') || '').split(' ').map(Number).filter(function (x) { return !isNaN(x) && x >= 0; });
+        if (d.length !== schritte.length + 1) { d = []; for (var k = 0; k <= schritte.length; k++) d.push(Math.round(k * (fl.n - 1) / schritte.length)); }
+        teile = d; laufBereit = true; letztesBild = -1; rolle();
+      }, function () {});
+    }
+    var obenBeimLaden = window.pageYOffset < 40;
+    fa.laden().then(function () { return fa.bild(0); }).then(function () {
+      if (obenBeimLaden && window.pageYOffset < 40) ablauf(); else endstand();
+      setTimeout(laufLaden, obenBeimLaden ? 600 : 0);
+    }, function () { wurzel.classList.remove('bewegt'); });
+    b.addEventListener('click', function () { if (fa.n && letzterSchritt < 0 && window.pageYOffset <= (anker()[0] + 40)) { letztesBild = -1; ablauf(); } });
     window.addEventListener('scroll', anstoss, { passive: true });
     window.addEventListener('resize', anstoss);
     rolle();

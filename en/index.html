@@ -50,47 +50,41 @@
 
 <main id="inhalt">
 
-  <!-- 0. Auftakt: Der Zettel faltet sich zu Polpino -->
-  <section class="auftakt rand" aria-labelledby="t-auftakt">
-    <div>
-      <h1 id="t-auftakt">A contact in WhatsApp <span class="zwei">that makes your calls.</span></h1>
-      <p class="satz">The Swiss AI assistant for the calls nobody likes to make. You write in English, Polpino calls in German.</p>
-      <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Become an alpha tester on WhatsApp <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
-    </div>
-    <div class="buehne" id="b-auftakt" data-film="/start2/film/auftakt.bin">
-      <img class="stand" src="/start2/img/auftakt-ende.webp" width="960" height="960" alt="Polpino, a purple octopus made of folded paper with a black headset. The light on the microphone glows green.">
-      <canvas width="960" height="960" aria-hidden="true"></canvas>
-      <p class="zettel-text" id="zettel-text" aria-hidden="true">Call the dentist.<small>Three weeks now.</small></p>
-      <p class="blase blase-du" id="blase-du" aria-hidden="true">Dentist next week, mornings if possible.</p>
-      <p class="blase blase-p" id="blase-p"><b>Tuesday 10:30</b> with Dr. Weber. It fits your time frame, so I confirmed it.</p>
-      <p class="lage gruen" id="lage" aria-hidden="true"><i class="lampe"></i><span>Alles paletti</span></p>
-    </div>
-  </section>
-
-  <!-- 1. Ein Auftrag am Scrollrad -->
-  <section class="film" id="film" aria-labelledby="t-film">
-    <div class="film-halt rand">
-      <div>
-        <h2 id="t-film">One task, four steps.</h2>
-        <ol class="schritte" id="schritte">
-          <li><div><b>You write one sentence.</b><span>As text, voice message or photo. In English.</span></div></li>
-          <li><div><b>You tap yes.</b><span>Polpino tells you first who he calls and what he may agree to.</span></div></li>
-          <li><div><b>Polpino calls.</b><span>In German. A green light means the call is on. You carry on.</span></div></li>
-          <li><div><b>You get the result.</b><span>In one message, in English, with the appointment to tap.</span></div></li>
-        </ol>
-        <div class="fortschritt" aria-hidden="true"><i id="fortschritt"></i></div>
-      </div>
-      <div class="film-rechts">
-        <div class="buehne" id="b-film" data-filme="/start2/film/liest.bin /start2/film/kalender.bin /start2/film/telefoniert.bin">
-          <img class="stand" src="/start2/img/telefoniert-ende.webp" width="480" height="480" loading="lazy" alt="Polpino on the phone: one arm at the earpiece, the light on the microphone glows green.">
-          <canvas width="480" height="480" aria-hidden="true"></canvas>
-          <img class="sticker" src="/sticker/sticker-alles-paletti.webp" width="512" height="512" loading="lazy" alt="" aria-hidden="true">
+  <!-- 0 und 1. Auftakt und Auftrag am Scrollrad: Polpino bleibt stehen, der Text zieht vorbei, ein Film von A bis D (66, Abschnitt 15) -->
+  <section class="lauf" id="film" aria-labelledby="t-auftakt">
+    <div class="lauf-raster rand">
+      <div class="lauf-text">
+        <div class="auftakt" id="auftakt">
+          <h1 id="t-auftakt">A contact in WhatsApp <span class="zwei">that makes your calls.</span></h1>
+          <p class="satz">The Swiss AI assistant for the calls nobody likes to make. You write in English, Polpino calls in German.</p>
+          <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Become an alpha tester on WhatsApp <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
         </div>
-        <div class="chat" id="chat" aria-label="Example chat">
-          <div><p class="b du">Dentist next week, mornings if possible.</p></div>
-          <div><div class="b">I'll call Dr. Weber's practice, in German. I may agree to Tuesday or Wednesday morning.<div class="wahl" aria-hidden="true"><span class="ja">Yes, call</span><span>No</span></div></div></div>
-          <div><p class="stand-zeile"><i class="lampe gruen"></i>Polpino is on the phone with the practice</p></div>
-          <div><p class="b"><b>Tuesday 10:30</b> with Dr. Weber. It fits your time frame, so I confirmed it.</p><p class="termin">Tue 10:30, dentist Dr. Weber</p></div>
+        <div class="schritte-block">
+          <h2 id="t-film">One task, four steps.</h2>
+          <ol class="schritte" id="schritte">
+            <li><div><b>You write one sentence.</b><span>As text, voice message or photo. In English.</span></div></li>
+            <li><div><b>You tap yes.</b><span>Polpino tells you first who he calls and what he may agree to.</span></div></li>
+            <li><div><b>Polpino calls.</b><span>In German. A green light means the call is on. You carry on.</span></div></li>
+            <li><div><b>You get the result.</b><span>In one message, in English, with the appointment to tap.</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="lauf-rechts" id="lauf-rechts">
+        <div class="lauf-mitte">
+          <div class="buehne" id="b-auftakt" data-film="/start2/film/auftakt.bin" data-lauf="/start2/film/lauf.bin" data-teile="0 40 80 120 160">
+            <img class="stand" src="/start2/img/auftakt-ende.webp" width="960" height="960" alt="Polpino, a purple octopus made of folded paper with a black headset. The light on the microphone glows green.">
+            <canvas width="960" height="960" aria-hidden="true"></canvas>
+            <p class="zettel-text" id="zettel-text" aria-hidden="true">Call the dentist.<small>Three weeks now.</small></p>
+            <p class="blase blase-du" id="blase-du" aria-hidden="true">Dentist next week, mornings if possible.</p>
+            <p class="blase blase-p" id="blase-p"><b>Tuesday 10:30</b> with Dr. Weber. It fits your time frame, so I confirmed it.</p>
+            <p class="lage gruen" id="lage" aria-hidden="true"><i class="lampe"></i><span>Alles paletti</span></p>
+          </div>
+          <div class="chat" id="chat" aria-label="Example chat">
+            <div><p class="b du">Dentist next week, mornings if possible.</p></div>
+            <div><div class="b">I'll call Dr. Weber's practice, in German. I may agree to Tuesday or Wednesday morning.<div class="wahl" aria-hidden="true"><span class="ja">Yes, call</span><span>No</span></div></div></div>
+            <div><p class="stand-zeile"><i class="lampe gruen"></i>Polpino is on the phone with the practice</p></div>
+            <div><p class="b"><b>Tuesday 10:30</b> with Dr. Weber. It fits your time frame, so I confirmed it.</p><p class="termin">Tue 10:30, dentist Dr. Weber</p></div>
+          </div>
         </div>
       </div>
     </div>

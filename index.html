@@ -50,47 +50,41 @@
 
 <main id="inhalt">
 
-  <!-- 0. Auftakt: Der Zettel faltet sich zu Polpino -->
-  <section class="auftakt rand" aria-labelledby="t-auftakt">
-    <div>
-      <h1 id="t-auftakt">Ein Kontakt in WhatsApp, <span class="zwei">der für dich telefoniert.</span></h1>
-      <p class="satz">Die Schweizer KI-Assistenz für Anrufe, die niemand gern macht.</p>
-      <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Per WhatsApp Alpha-Tester werden <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
-    </div>
-    <div class="buehne" id="b-auftakt" data-film="start2/film/auftakt.bin">
-      <img class="stand" src="start2/img/auftakt-ende.webp" width="960" height="960" alt="Polpino, eine lila Krake aus gefaltetem Papier mit schwarzem Headset. Die Lampe am Mikrofon leuchtet grün.">
-      <canvas width="960" height="960" aria-hidden="true"></canvas>
-      <p class="zettel-text" id="zettel-text" aria-hidden="true">Zahnarzt anrufen.<small>Seit drei Wochen.</small></p>
-      <p class="blase blase-du" id="blase-du" aria-hidden="true">Zahnarzt nächste Woche, am liebsten am Morgen.</p>
-      <p class="blase blase-p" id="blase-p"><b>Dienstag 10:30</b> bei Dr. Weber. Liegt in deinem Rahmen, also hab ich zugesagt.</p>
-      <p class="lage gruen" id="lage" aria-hidden="true"><i class="lampe"></i><span>Alles paletti</span></p>
-    </div>
-  </section>
-
-  <!-- 1. Ein Auftrag am Scrollrad -->
-  <section class="film" id="film" aria-labelledby="t-film">
-    <div class="film-halt rand">
-      <div>
-        <h2 id="t-film">Ein Auftrag, vier Schritte.</h2>
-        <ol class="schritte" id="schritte">
-          <li><div><b>Du schreibst einen Satz.</b><span>Als Text, Sprachnachricht oder Foto.</span></div></li>
-          <li><div><b>Du tippst Ja.</b><span>Polpino sagt vorher, wen er anruft und was er zusagen darf.</span></div></li>
-          <li><div><b>Polpino ruft an.</b><span>Lampe grün heisst: Das Gespräch läuft. Du machst weiter.</span></div></li>
-          <li><div><b>Du bekommst das Ergebnis.</b><span>In einer Nachricht, den Termin zum Antippen.</span></div></li>
-        </ol>
-        <div class="fortschritt" aria-hidden="true"><i id="fortschritt"></i></div>
-      </div>
-      <div class="film-rechts">
-        <div class="buehne" id="b-film" data-filme="start2/film/liest.bin start2/film/kalender.bin start2/film/telefoniert.bin">
-          <img class="stand" src="start2/img/telefoniert-ende.webp" width="480" height="480" loading="lazy" alt="Polpino telefoniert: ein Arm an der Ohrmuschel, die Lampe am Mikrofon leuchtet grün.">
-          <canvas width="480" height="480" aria-hidden="true"></canvas>
-          <img class="sticker" src="sticker/sticker-alles-paletti.webp" width="512" height="512" loading="lazy" alt="" aria-hidden="true">
+  <!-- 0 und 1. Auftakt und Auftrag am Scrollrad: Polpino bleibt stehen, der Text zieht vorbei, ein Film von A bis D (66, Abschnitt 15) -->
+  <section class="lauf" id="film" aria-labelledby="t-auftakt">
+    <div class="lauf-raster rand">
+      <div class="lauf-text">
+        <div class="auftakt" id="auftakt">
+          <h1 id="t-auftakt">Ein Kontakt in WhatsApp, <span class="zwei">der für dich telefoniert.</span></h1>
+          <p class="satz">Die Schweizer KI-Assistenz für Anrufe, die niemand gern macht.</p>
+          <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Per WhatsApp Alpha-Tester werden <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
         </div>
-        <div class="chat" id="chat" aria-label="Beispiel im Chat">
-          <div><p class="b du">Zahnarzt nächste Woche, am liebsten am Morgen.</p></div>
-          <div><div class="b">Ich rufe Praxis Dr. Weber an. Zusagen darf ich Dienstag oder Mittwoch vormittag.<div class="wahl" aria-hidden="true"><span class="ja">Ja, anrufen</span><span>Nein</span></div></div></div>
-          <div><p class="stand-zeile"><i class="lampe gruen"></i>Polpino telefoniert mit der Praxis</p></div>
-          <div><p class="b"><b>Dienstag 10:30</b> bei Dr. Weber. Liegt in deinem Rahmen, also hab ich zugesagt.</p><p class="termin">Di 10:30, Zahnarzt Dr. Weber</p></div>
+        <div class="schritte-block">
+          <h2 id="t-film">Ein Auftrag, vier Schritte.</h2>
+          <ol class="schritte" id="schritte">
+            <li><div><b>Du schreibst einen Satz.</b><span>Als Text, Sprachnachricht oder Foto.</span></div></li>
+            <li><div><b>Du tippst Ja.</b><span>Polpino sagt vorher, wen er anruft und was er zusagen darf.</span></div></li>
+            <li><div><b>Polpino ruft an.</b><span>Lampe grün heisst: Das Gespräch läuft. Du machst weiter.</span></div></li>
+            <li><div><b>Du bekommst das Ergebnis.</b><span>In einer Nachricht, den Termin zum Antippen.</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="lauf-rechts" id="lauf-rechts">
+        <div class="lauf-mitte">
+          <div class="buehne" id="b-auftakt" data-film="start2/film/auftakt.bin" data-lauf="start2/film/lauf.bin" data-teile="0 40 80 120 160">
+            <img class="stand" src="start2/img/auftakt-ende.webp" width="960" height="960" alt="Polpino, eine lila Krake aus gefaltetem Papier mit schwarzem Headset. Die Lampe am Mikrofon leuchtet grün.">
+            <canvas width="960" height="960" aria-hidden="true"></canvas>
+            <p class="zettel-text" id="zettel-text" aria-hidden="true">Zahnarzt anrufen.<small>Seit drei Wochen.</small></p>
+            <p class="blase blase-du" id="blase-du" aria-hidden="true">Zahnarzt nächste Woche, am liebsten am Morgen.</p>
+            <p class="blase blase-p" id="blase-p"><b>Dienstag 10:30</b> bei Dr. Weber. Liegt in deinem Rahmen, also hab ich zugesagt.</p>
+            <p class="lage gruen" id="lage" aria-hidden="true"><i class="lampe"></i><span>Alles paletti</span></p>
+          </div>
+          <div class="chat" id="chat" aria-label="Beispiel im Chat">
+            <div><p class="b du">Zahnarzt nächste Woche, am liebsten am Morgen.</p></div>
+            <div><div class="b">Ich rufe Praxis Dr. Weber an. Zusagen darf ich Dienstag oder Mittwoch vormittag.<div class="wahl" aria-hidden="true"><span class="ja">Ja, anrufen</span><span>Nein</span></div></div></div>
+            <div><p class="stand-zeile"><i class="lampe gruen"></i>Polpino telefoniert mit der Praxis</p></div>
+            <div><p class="b"><b>Dienstag 10:30</b> bei Dr. Weber. Liegt in deinem Rahmen, also hab ich zugesagt.</p><p class="termin">Di 10:30, Zahnarzt Dr. Weber</p></div>
+          </div>
         </div>
       </div>
     </div>
