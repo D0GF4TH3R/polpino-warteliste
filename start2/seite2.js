@@ -11,7 +11,7 @@
   if (bewegt) wurzel.classList.add('bewegt');
 
   /* Schalter (66, Abschnitt 6): erst an, wenn der Kern den Wunsch-Satz kennt (Paket L3). Aus = heutiger Wartelisten-Satz. */
-  var WUNSCH_TEXT = false;
+  var WUNSCH_TEXT = true; /* Kern versteht den Satz mit Schalter testanleitung (P190, aigency #167, #168) */
   if (WUNSCH_TEXT) {
     Array.prototype.forEach.call(document.querySelectorAll('a[data-wunsch]'), function (a) {
       var w = a.getAttribute('data-wunsch');
