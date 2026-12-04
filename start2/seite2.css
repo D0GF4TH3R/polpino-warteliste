@@ -36,6 +36,8 @@ h3 { font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 
 /* Kopf */
 .kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; padding-bottom: 8px; }
 .kopf .logo { height: 28px; width: auto; }
+.kopf-rechts { display: flex; align-items: center; gap: 16px; }
+.sprache { font-size: 14px; color: var(--leise); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
 .herkunft { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--leise); white-space: nowrap; }
 
 /* Knopf: ein Papierstreifen, kein Pillenknopf */
