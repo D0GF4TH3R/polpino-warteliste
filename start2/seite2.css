@@ -149,8 +149,8 @@ html.js.bewegt .arm-chat > :not(.an) { opacity: 0; transform: translateY(6px); }
 .zahlen { margin-top: 28px; font-family: var(--serif); font-size: 19px; }
 .gruppe { margin-top: 56px; }
 .gruppe > h3 { font-size: 24px; }
-#falt-tipp { margin-top: 4px; }
-html:not(.bewegt) #falt-tipp { display: none; }
+.falt-tipp { margin-top: 4px; }
+html:not(.bewegt) .falt-tipp { display: none; }
 .funktionen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; margin-top: 24px; }
 .funktionen li { display: flex; flex-direction: column; gap: 8px; }
 .funktionen p { color: var(--leise); font-size: 16px; }
@@ -162,7 +162,6 @@ button.falter { cursor: pointer; }
 .funktionen li:nth-child(even) .falter { transform: rotate(1.2deg); }
 .funktionen li:nth-child(3n) .falter { transform: rotate(.4deg); }
 @media (hover: hover) and (pointer: fine) { button.falter:hover { transform: rotate(0deg) translateY(-4px); border-color: var(--tinte); } }
-.falter.flach img { width: 100%; height: 100%; object-fit: contain; }
 .testen { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--rauchblau); text-decoration: underline; text-decoration-color: var(--lila); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .lernt .schluss-satz { margin-top: 40px; }
 
