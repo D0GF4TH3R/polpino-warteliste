@@ -207,19 +207,21 @@
     b.addEventListener('click', los);
   })();
 
-  /* ---------- 5. Lernt dazu: halb gefaltete Zettel falten sich beim Antippen fertig und wieder zurück ---------- */
+  /* ---------- 5. Lernt dazu: Zettel im Test falten sich beim Antippen fertig und zurück; geplante machen nur die erste Falte ---------- */
   (function () {
     if (!bewegt) return;
     var HALB = 0.42; /* Anteil des Clips, bei dem «im Test» stehen bleibt; je Zettel in data-halb, gleiches Bild wie das Standbild */
     Array.prototype.forEach.call(document.querySelectorAll('button.falter[data-film]'), function (b) {
       var f = film(b.getAttribute('data-film'));
-      var anteil = parseFloat(b.getAttribute('data-halb')) || HALB;
-      function halb() { return Math.round(anteil * (f.n - 1)); }
+      /* data-halb: Ruhebild (im Test rund 0.42, geplant 0 = flaches Blatt); data-bis: wie weit der Zettel faltet (geplant nur die erste Falte) */
+      var von = parseFloat(b.getAttribute('data-halb')), bis = parseFloat(b.getAttribute('data-bis'));
+      if (isNaN(von)) von = HALB;
+      if (isNaN(bis)) bis = 1;
       function pendel() {
         f.laden().then(function () {
-          var h = halb(), l = reihe(h, f.n - 1), i;
-          for (i = 0; i < 10; i++) l.push(f.n - 1); /* kurz fertig stehen lassen */
-          folge(b, f, l.concat(reihe(f.n - 1, h)), 16);
+          var h = Math.round(von * (f.n - 1)), o = Math.round(bis * (f.n - 1)), l = reihe(h, o), i;
+          for (i = 0; i < (bis < 1 ? 6 : 10); i++) l.push(o); /* kurz stehen lassen */
+          folge(b, f, l.concat(reihe(o, h)), bis < 1 ? 12 : 16);
         }, function () {});
       }
       b.addEventListener('click', pendel);
