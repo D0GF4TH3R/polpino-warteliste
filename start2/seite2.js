@@ -9,13 +9,14 @@
   var kann = !!(window.fetch && window.Promise && window.Blob && window.requestAnimationFrame && window.DataView);
   var bewegt = kann && !ruhig;
   if (bewegt) wurzel.classList.add('bewegt');
+  var englisch = /^en/i.test(wurzel.getAttribute('lang') || '');
 
   /* Schalter (66, Abschnitt 6): erst an, wenn der Kern den Wunsch-Satz kennt (Paket L3). Aus = heutiger Wartelisten-Satz. */
   var WUNSCH_TEXT = true; /* Kern versteht den Satz mit Schalter testanleitung (P190, aigency #167, #168) */
   if (WUNSCH_TEXT) {
     Array.prototype.forEach.call(document.querySelectorAll('a[data-wunsch]'), function (a) {
       var w = a.getAttribute('data-wunsch');
-      var t = 'Hey Polpino, ich will Alpha-Tester werden! 🐙' + (w ? ' Testen will ich: ' + w + '.' : '');
+      var t = englisch ? "Hey Polpino, I'd like to join the waitlist! 🐙" + (w ? ' I want to test: ' + w + '.' : '') : 'Hey Polpino, ich will Alpha-Tester werden! 🐙' + (w ? ' Testen will ich: ' + w + '.' : '');
       a.href = 'https://wa.me/41445055667?text=' + encodeURIComponent(t);
     });
   }
@@ -172,7 +173,7 @@
     function waehle(k, mitFilm) {
       var kn = knoepfe[k];
       knoepfe.forEach(function (x, i) { x.setAttribute('aria-pressed', i === k ? 'true' : 'false'); });
-      zahl.textContent = 'Arm ' + (k + 1) + ' von ' + knoepfe.length;
+      zahl.textContent = 'Arm ' + (k + 1) + (englisch ? ' of ' : ' von ') + knoepfe.length;
       titel.textContent = kn.querySelector('.name').textContent;
       unter.textContent = kn.parentNode.querySelector('.arm-text').textContent;
       du.textContent = kn.getAttribute('data-du');

@@ -2,11 +2,22 @@
 <html lang="de-CH">
 <head>
   <meta charset="utf-8">
+  <script>/* Sprache nach Gerät (Projekt 67): Englisch, wenn die erste Sprache aus de/en Englisch ist oder keine davon vorkommt; eine Wahl über den Umschalter (?lang=) bleibt auf diesem Gerät gemerkt. Ohne JavaScript bleibt die Seite, wie sie ist. */
+  (function () { var hier = 'de', ziel = '/en/', w = null; try {
+    var q = /[?&]lang=(de|en)(?:&|$)/.exec(location.search);
+    if (q) { try { localStorage.setItem('polpino-sprache', q[1]); } catch (e) {} w = q[1]; }
+    if (!w) { try { w = localStorage.getItem('polpino-sprache'); } catch (e) {} }
+    if (w !== 'de' && w !== 'en') { var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']; w = 'en';
+      for (var i = 0; i < l.length; i++) { var c = String(l[i]).toLowerCase(); if (/^(de|gsw)(-|$)/.test(c)) { w = 'de'; break; } if (/^en(-|$)/.test(c)) { w = 'en'; break; } } }
+    if (w !== hier) location.replace(ziel + location.hash);
+  } catch (e) {} })();</script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polpino</title>
   <meta name="description" content="Die Schweizer KI-Assistenz, die für dich telefoniert. Du schreibst in WhatsApp, Polpino ruft an. Die Alpha läuft, Tester bestimmen mit, was als Nächstes kommt.">
   <link rel="canonical" href="https://polpino.ch/">
+  <link rel="alternate" hreflang="de" href="https://polpino.ch/">
+  <link rel="alternate" hreflang="en" href="https://polpino.ch/en/">
   <meta name="theme-color" content="#FAFAF8">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -31,7 +42,10 @@
 
 <header class="kopf rand">
   <a href="/" aria-label="Polpino Startseite"><img class="logo" src="start/img/polpino-logo.svg" alt="polpino" width="79" height="28"></a>
-  <p class="herkunft"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 32 32"><rect width="32" height="32" fill="#FF0000"/><path fill="#FFF" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>Aus Zürich<span class="sr">, Schweiz</span></p>
+  <div class="kopf-rechts">
+    <p class="herkunft"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 32 32"><rect width="32" height="32" fill="#FF0000"/><path fill="#FFF" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>Aus Zürich<span class="sr">, Schweiz</span></p>
+    <a class="sprache" href="/en/?lang=en" hreflang="en" lang="en">English</a>
+  </div>
 </header>
 
 <main id="inhalt">
@@ -199,10 +213,10 @@
     <h2 id="t-log">Logbuch.</h2>
     <p class="vorspann">Was Tester melden, landet hier.</p>
     <ol class="kalender">
+      <li><time datetime="2026-12-04">4.12.</time><span>Polpino schreibt jetzt auch Englisch.</span></li>
       <li><time datetime="2026-12-03">3.12.</time><span>Tonarten am Telefon, im Test.</span></li>
       <li><time datetime="2026-11-30">30.11.</time><span>Akte für alle Tester.</span></li>
       <li><time datetime="2026-11-29">29.11.</time><span>Ein Easter Egg. Wunsch eines Testers.</span></li>
-      <li><time datetime="2026-11-28">28.11.</time><span>Anruf abgeben.</span></li>
     </ol>
   </section>
 

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>/* Sprache nach Gerät (Projekt 67): Englisch, wenn die erste Sprache aus de/en Englisch ist oder keine davon vorkommt; eine Wahl über den Umschalter (?lang=) bleibt auf diesem Gerät gemerkt. Ohne JavaScript bleibt die Seite, wie sie ist. */
+  (function () { var hier = 'en', ziel = '/', w = null; try {
+    var q = /[?&]lang=(de|en)(?:&|$)/.exec(location.search);
+    if (q) { try { localStorage.setItem('polpino-sprache', q[1]); } catch (e) {} w = q[1]; }
+    if (!w) { try { w = localStorage.getItem('polpino-sprache'); } catch (e) {} }
+    if (w !== 'de' && w !== 'en') { var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']; w = 'en';
+      for (var i = 0; i < l.length; i++) { var c = String(l[i]).toLowerCase(); if (/^(de|gsw)(-|$)/.test(c)) { w = 'de'; break; } if (/^en(-|$)/.test(c)) { w = 'en'; break; } } }
+    if (w !== hier) location.replace(ziel + location.hash);
+  } catch (e) {} })();</script>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polpino</title>
+  <meta name="description" content="The Swiss AI assistant that makes your phone calls. You write in English on WhatsApp, Polpino calls in German. The alpha is running, testers help decide what comes next.">
+  <link rel="canonical" href="https://polpino.ch/en/">
+  <link rel="alternate" hreflang="de" href="https://polpino.ch/">
+  <link rel="alternate" hreflang="en" href="https://polpino.ch/en/">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Polpino">
+  <meta property="og:title" content="Polpino">
+  <meta property="og:description" content="The Swiss AI assistant that makes your phone calls. You write in English, Polpino calls in German.">
+  <meta property="og:url" content="https://polpino.ch/en/">
+  <meta property="og:image" content="https://polpino.ch/assets/img/start/og-polpino-start.jpg?v=origami">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Polpino, a purple origami octopus with a headset, above the word polpino">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/fonts/fraunces-soft-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/start2/seite2.css">
+  <script src="/start2/seite2.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+
+<header class="kopf rand">
+  <a href="/en/" aria-label="Polpino home"><img class="logo" src="/start/img/polpino-logo.svg" alt="polpino" width="79" height="28"></a>
+  <div class="kopf-rechts">
+    <p class="herkunft"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 32 32"><rect width="32" height="32" fill="#FF0000"/><path fill="#FFF" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>From Zurich<span class="sr">, Switzerland</span></p>
+    <a class="sprache" href="/?lang=de" hreflang="de" lang="de">Deutsch</a>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <!-- 0. Auftakt: Der Zettel faltet sich zu Polpino -->
+  <section class="auftakt rand" aria-labelledby="t-auftakt">
+    <div>
+      <h1 id="t-auftakt">A contact in WhatsApp <span class="zwei">that makes your calls.</span></h1>
+      <p class="satz">The Swiss AI assistant for the calls nobody likes to make. You write in English, Polpino calls in German.</p>
+      <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Become an alpha tester on WhatsApp <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
+    </div>
+    <div class="buehne" id="b-auftakt" data-film="/start2/film/auftakt.bin">
+      <img class="stand" src="/start2/img/auftakt-ende.webp" width="520" height="520" alt="Polpino, a purple octopus made of folded paper with a black headset. The light on the microphone glows green.">
+      <canvas width="520" height="520" aria-hidden="true"></canvas>
+      <p class="zettel-text" id="zettel-text" aria-hidden="true">Call the dentist.<small>Three weeks now.</small></p>
+      <p class="blase blase-du" id="blase-du" aria-hidden="true">Dentist next week, mornings if possible.</p>
+      <p class="blase blase-p" id="blase-p"><b>Tuesday 10:30</b> with Dr. Weber. It fits your time frame, so I confirmed it.</p>
+      <p class="lage gruen" id="lage" aria-hidden="true"><i class="lampe"></i><span>Alles paletti</span></p>
+    </div>
+  </section>
+
+  <!-- 1. Ein Auftrag am Scrollrad -->
+  <section class="film" id="film" aria-labelledby="t-film">
+    <div class="film-halt rand">
+      <div>
+        <h2 id="t-film">One task, four steps.</h2>
+        <ol class="schritte" id="schritte">
+          <li><div><b>You write one sentence.</b><span>As text, voice message or photo. In English.</span></div></li>
+          <li><div><b>You tap yes.</b><span>Polpino tells you first who he calls and what he may agree to.</span></div></li>
+          <li><div><b>Polpino calls.</b><span>In German. A green light means the call is on. You carry on.</span></div></li>
+          <li><div><b>You get the result.</b><span>In one message, in English, with the appointment to tap.</span></div></li>
+        </ol>
+        <div class="fortschritt" aria-hidden="true"><i id="fortschritt"></i></div>
+      </div>
+      <div class="film-rechts">
+        <div class="buehne" id="b-film" data-filme="/start2/film/liest.bin /start2/film/kalender.bin /start2/film/telefoniert.bin">
+          <img class="stand" src="/start2/img/telefoniert-ende.webp" width="480" height="480" loading="lazy" alt="Polpino on the phone: one arm at the earpiece, the light on the microphone glows green.">
+          <canvas width="480" height="480" aria-hidden="true"></canvas>
+          <img class="sticker" src="/sticker/sticker-alles-paletti.webp" width="512" height="512" loading="lazy" alt="" aria-hidden="true">
+        </div>
+        <div class="chat" id="chat" aria-label="Example chat">
+          <div><p class="b du">Dentist next week, mornings if possible.</p></div>
+          <div><div class="b">I'll call Dr. Weber's practice, in German. I may agree to Tuesday or Wednesday morning.<div class="wahl" aria-hidden="true"><span class="ja">Yes, call</span><span>No</span></div></div></div>
+          <div><p class="stand-zeile"><i class="lampe gruen"></i>Polpino is on the phone with the practice</p></div>
+          <div><p class="b"><b>Tuesday 10:30</b> with Dr. Weber. It fits your time frame, so I confirmed it.</p><p class="termin">Tue 10:30, dentist Dr. Weber</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Acht Arme -->
+  <section class="arme rand" id="arme" aria-labelledby="t-arme">
+    <div class="kopfzeile">
+      <h2 id="t-arme">Eight arms. What can Polpino do for you?</h2>
+      <p class="klein" id="arm-tipp">Tap a note and watch.</p>
+    </div>
+    <div class="arme-raster">
+    <ul class="zettel-reihe" id="zettel-reihe">
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-termin.bin" data-du="Dentist next week, mornings if possible." data-lage="Polpino is calling Dr. Weber's practice" data-ergebnis="Tuesday 10:30 with Dr. Weber. The appointment to tap is on its way."><span class="blatt buehne"><img class="stand" src="/start2/img/arm-termin-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Get an appointment</span></button><p class="arm-text">A voice message is enough. Polpino calls and gets you the appointment.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-schere.bin" data-du="Thursday doesn't work. Move the hairdresser to next week." data-lage="Polpino is calling the hairdresser" data-ergebnis="Wednesday 17:30 instead of Thursday. The old appointment is cancelled."><span class="blatt buehne"><img class="stand" src="/start2/img/arm-schere-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Reschedule and cancel</span></button><p class="arm-text">The call nobody likes to make.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-schluessel.bin" data-du="The radiator is leaking. Who can come this week?" data-lage="Polpino is calling plumbers, 2 of 3" data-ergebnis="Keller can come Thursday at 8. Müller only on Monday, Brunner will call back. Should I book Keller?"><span class="blatt buehne"><img class="stand" src="/start2/img/arm-schluessel-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Find a tradesperson</span></button><p class="arm-text">Polpino finds three near you and calls them all.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-tasse.bin" data-du="My internet keeps dropping. Report it to the hotline." data-lage="On hold, position 4" data-ergebnis="Fault reported. A technician will get in touch by tomorrow noon."><span class="blatt buehne"><img class="stand" src="/start2/img/arm-tasse-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Sit out the hotline</span></button><p class="arm-text">He waits on hold, you carry on.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-handy.bin" data-du="Unknown number calling. You press red." data-lage="Polpino answers for you, in German" data-ergebnis="Garage Huber wants to move your tyre change and asks for a call back. Should I call them back?"><span class="blatt buehne"><img class="stand" src="/start2/img/arm-handy-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Hand over a call</span></button><p class="arm-text">Don't feel like taking the call? Press red, Polpino answers.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-lupe.bin" data-du="Is the pharmacy at Stauffacher open until 7 pm today?" data-lage="Polpino checks online" data-ergebnis="Seen online: until 19:00. Should I quickly call and confirm?"><span class="blatt buehne"><img class="stand" src="/start2/img/arm-lupe-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Check first</span></button><p class="arm-text">Polpino looks it up online first. When it matters, he calls and asks.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-paket.bin" data-du="Where is my parcel?" data-lage="Polpino is calling the post office" data-ergebnis="It's at the branch by the station. You can pick it up until Saturday."><span class="blatt buehne"><img class="stand" src="/start2/img/arm-paket-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">Track a parcel</span></button><p class="arm-text">Or ask if something is open, in stock or ready.</p></li>
+      <li><button type="button" class="zettel" data-film="/start2/film/arm-brief.bin" data-du="Photo: a letter in German from the utility company. What do they want?" data-lage="Polpino reads the letter and calls" data-ergebnis="They want an appointment to change your meter. Thursday 9:00 to 12:00 is free. Does that work? Then I'll confirm."><span class="blatt buehne"><img class="stand" src="/start2/img/arm-brief-ende.webp" width="240" height="240" loading="lazy" alt=""><canvas width="240" height="240" aria-hidden="true"></canvas></span><span class="name">A photo is enough</span></button><p class="arm-text">Snap a German letter or a business card. Polpino explains it in English and calls.</p></li>
+    </ul>
+    <div class="arm-buehne" id="arm-buehne" aria-live="polite">
+      <div>
+        <p class="arm-zahl" id="arm-zahl"></p>
+        <h3 id="arm-titel"></h3>
+        <p class="unter" id="arm-unter"></p>
+      </div>
+      <div class="arm-chat" id="arm-chat">
+        <p class="b du" id="arm-du"></p>
+        <p class="stand-zeile"><i class="lampe gruen"></i><span id="arm-lage"></span></p>
+        <p class="b" id="arm-ergebnis"></p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 4. Was sonst schon läuft -->
+  <section class="sonst rand" aria-labelledby="t-sonst">
+    <div class="buehne" id="b-kartei" data-film="/start2/film/kartei.bin">
+      <img class="stand" src="/start2/img/kartei-mitte.webp" width="480" height="480" loading="lazy" alt="Polpino pulls a card from a small paper card box.">
+      <canvas width="480" height="480" aria-hidden="true"></canvas>
+    </div>
+    <div>
+      <h2 id="t-sonst">What else already works.</h2>
+      <ul class="karten">
+        <li><h3>Memory</h3><p>Polpino remembers what you tell him: your dentist, your preferences. Say «forget …» and it's gone.</p></li>
+        <li><h3>Tap to save</h3><p>Every appointment comes into the chat as a calendar entry.</p></li>
+        <li><h3>Opening hours check</h3><p>If it's closed, Polpino doesn't call and tells you when it's possible again.</p></li>
+        <li><h3>Your language, their language</h3><p>You write in English. Polpino calls in German and understands Swiss German.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Polpino keeps learning. With you. -->
+  <section class="lernt rand" id="lernt" aria-labelledby="t-lernt">
+    <h2 id="t-lernt">Polpino keeps learning. With you.</h2>
+    <p class="vorspann">Everything half-folded is waiting for testers. What you need stays. Polpino shows you how to test it.</p>
+    <ul class="legende" aria-label="What the folding means">
+      <li><img src="/start2/img/neu-schiff-ende.webp" width="320" height="320" loading="lazy" alt=""><span><b>live</b>on for all testers</span></li>
+      <li><img src="/start2/img/neu-schiff-halb.webp" width="320" height="320" loading="lazy" alt=""><span><b>in testing</b>built, we unlock it for you</span></li>
+      <li><img src="/start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""><span><b>planned</b>still a flat sheet, no date</span></li>
+    </ul>
+    <p class="zahlen">8 testers since 30 November 2026.</p>
+
+    <div class="gruppe">
+      <h3>In testing</h3>
+      <p class="klein falt-tipp">Tap a note, it folds further.</p>
+      <ul class="funktionen" id="halb-reihe">
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-blasen.bin" data-halb="0.42" aria-label="Questions in the chat: fold further"><img class="stand" src="/start2/img/neu-blasen-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Questions in the chat</h3><p>Polpino quickly asks you, while he's still on the call.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Questions in the chat">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-hoerer.bin" data-halb="0.42" aria-label="Hold, then connect: fold further"><img class="stand" src="/start2/img/neu-hoerer-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Hold, then connect</h3><p>Once a person picks up, he connects you.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Hold, then connect">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-mikro.bin" data-halb="0.42" aria-label="Dictate a task: fold further"><img class="stand" src="/start2/img/neu-mikro-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Dictate a task</h3><p>Call Polpino and tell him the task.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Dictate a task">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-note.bin" data-halb="0.36" aria-label="Tones: fold further"><img class="stand" src="/start2/img/neu-note-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Tones</h3><p>Matter-of-fact, personal or with a joke.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Tones">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-kamera.bin" data-halb="0.48" aria-label="Photograph a letter: fold further"><img class="stand" src="/start2/img/neu-kamera-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Photograph a letter</h3><p>Polpino reads the letter and calls.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Photograph a letter">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-wieder.bin" data-halb="0.48" aria-label="Same as last time: fold further"><img class="stand" src="/start2/img/neu-wieder-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Same as last time</h3><p>Polpino knows your last task.</p><p class="mission">«Physio as usual.»</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Same as last time">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-globus.bin" data-halb="0.42" aria-label="Abroad: fold further"><img class="stand" src="/start2/img/neu-globus-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Abroad</h3><p>Polpino calls in the local language.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Abroad">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-schiff.bin" data-halb="0.42" aria-label="Germany: fold further"><img class="stand" src="/start2/img/neu-schiff-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Germany</h3><p>A Hamburg number of its own.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Germany">I want to test this</a></li>
+      </ul>
+    </div>
+
+    <div class="gruppe">
+      <h3>Planned</h3>
+      <p class="klein falt-tipp">Only the sheet is here so far. Tap it: there is no more than the first fold yet.</p>
+      <ul class="funktionen">
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-ohr.bin" data-halb="0" data-bis="0.26" aria-label="Listen in, in your language: first fold"><img class="stand" src="/start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Listen in, in your language</h3><p>You listen to the call, in your language.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Listen in, in your language">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-stecker.bin" data-halb="0" data-bis="0.2" aria-label="Polpino in Claude and ChatGPT: first fold"><img class="stand" src="/start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Polpino in Claude and ChatGPT</h3><p>Your Polpino as a tool. The yes stays in WhatsApp.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Polpino in Claude and ChatGPT">I want to test this</a></li>
+        <li><button type="button" class="falter buehne" data-film="/start2/film/neu-anker.bin" data-halb="0" data-bis="0.32" aria-label="Hamburg voice: first fold"><img class="stand" src="/start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Hamburg voice</h3><p>A voice with a Hamburg accent.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Hamburg voice">I want to test this</a></li>
+      </ul>
+    </div>
+    <p class="klein schluss-satz">Planned doesn't mean promised. We only give a date once something works.</p>
+  </section>
+
+  <!-- 6. Warum Alpha und drei Regeln -->
+  <section class="alpha rand" aria-labelledby="t-alpha">
+    <div>
+      <h2 id="t-alpha">Why alpha?</h2>
+      <div class="fragen">
+        <details open><summary>Why already now?</summary><p>Polpino only learns on the phone. One real call shows more than a month in the lab.</p></details>
+        <details><summary>What works today?</summary><p>The eight arms, memory, tap-to-save appointments, the opening hours check, and chatting in English while Polpino calls in German.</p></details>
+        <details><summary>What's coming?</summary><p>Everything half-folded is built. We don't promise a date.</p></details>
+        <details><summary>What does the test cost?</summary><p>Nothing.</p></details>
+        <details><summary>How do you have a say?</summary><p>Write «Feedback:» before your message or tap 👎 under a result. With your consent Dominic reads the testers' chats and replies within 24 hours on weekdays.</p></details>
+      </div>
+    </div>
+    <div class="regeln">
+      <div class="buehne" id="b-stempel" data-film="/start2/film/stempel.bin" data-druck="0.46 0.77 0.92">
+        <img class="stand" src="/start2/img/stempel-ende.webp" width="480" height="480" loading="lazy" alt="Polpino holds a small paper stamp.">
+        <canvas width="480" height="480" aria-hidden="true"></canvas>
+      </div>
+      <ul class="stempel" id="stempel" aria-label="Three rules">
+        <li>Nothing without your yes.</li>
+        <li>No audio recorded.</li>
+        <li>Never pretends to be human.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Logbuch als Abreisskalender -->
+  <section class="log rand" aria-labelledby="t-log">
+    <h2 id="t-log">Logbook.</h2>
+    <p class="vorspann">What testers report ends up here.</p>
+    <ol class="kalender">
+      <li><time datetime="2026-12-04">4 Dec</time><span>Polpino now chats in English.</span></li>
+      <li><time datetime="2026-12-03">3 Dec</time><span>Tones on the phone, in testing.</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><span>Memory for all testers.</span></li>
+      <li><time datetime="2026-11-29">29 Nov</time><span>An easter egg. A tester's wish.</span></li>
+    </ol>
+  </section>
+
+  <!-- 8. Schluss: Polpino faltet sich zurück zum Zettel -->
+  <section class="schluss rand" aria-labelledby="t-schluss">
+    <div class="buehne" id="b-schluss" data-film="/start2/film/auftakt.bin">
+      <img class="stand" src="/start2/img/zettel.webp" width="520" height="520" loading="lazy" alt="">
+      <canvas width="520" height="520" aria-hidden="true"></canvas>
+      <p class="zettel-ruf" id="zettel-ruf">Write your note.</p>
+    </div>
+    <h2 class="steuer" id="t-schluss">Only your tax return stays with you.</h2>
+    <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20I%27d%20like%20to%20join%20the%20waitlist%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Become an alpha tester on WhatsApp <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
+  </section>
+</main>
+
+<footer class="fuss rand">
+  <span>© 2026 Aigency AG, Zurich</span>
+  <a href="/en/privacy.html">Privacy</a>
+  <a href="/impressum.html" hreflang="de">Legal notice</a>
+</footer>
+</body>
+</html>
