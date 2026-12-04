@@ -107,30 +107,27 @@
     var chat = Array.prototype.slice.call(document.querySelectorAll('#chat > div'));
     if (!b || !abschnitt) return;
     if (!bewegt) { schritte.forEach(function (li) { li.classList.add('an'); }); chat.forEach(function (d) { d.classList.add('an'); }); return; }
-    var zettel = document.getElementById('zettel-text'), du = document.getElementById('blase-du'), p = document.getElementById('blase-p');
-    var lage = document.getElementById('lage'), lageText = lage.querySelector('span'), rechts = document.getElementById('lauf-rechts');
+    var zettel = document.getElementById('zettel-text');
+    var lage = document.getElementById('lage'), rechts = document.getElementById('lauf-rechts');
     var fa = film(b.getAttribute('data-film')), fl = film(b.getAttribute('data-lauf'));
-    var LAMPE = 85 / 120; /* ab diesem Anteil ist die Lampe grün (Bild 85 von 121 im Clip) */
     var auftaktLaeuft = false, laufBereit = false, wartet = false, letzterSchritt = -2, letztesBild = -1, teile = null;
 
-    function endstand() { du.classList.remove('an'); p.classList.add('an'); lage.classList.add('an', 'gruen'); lageText.textContent = 'Alles paletti'; zettel.style.opacity = '0'; }
+    /* Im Auftakt nur Polpino und am Schluss der Chip «Alles paletti»; die Chatzeilen kommen erst in den vier Schritten (66, Abschnitt 17) */
+    function endstand() { lage.classList.add('an'); zettel.style.opacity = '0'; }
     function ablauf() {
       var meins = (b._auftakt = (b._auftakt || 0) + 1);
       auftaktLaeuft = true;
-      du.classList.remove('an'); p.classList.remove('an'); lage.classList.remove('an', 'gruen');
+      lage.classList.remove('an');
       zettel.style.opacity = '1';
       zeige(b, fa, 0);
-      setTimeout(function () { if (meins === b._auftakt) du.classList.add('an'); }, 500);
       setTimeout(function () {
         if (meins !== b._auftakt) return;
         spiele(b, fa, 12, function (i) {
           var a = i / (fa.n - 1);
           if (a > 0.03) zettel.style.opacity = '0';
-          if (a > 0.47) { lage.classList.add('an'); lageText.textContent = a >= LAMPE ? (englisch ? 'On the call' : 'Gespräch läuft') : (englisch ? 'Polpino is dialling' : 'Polpino wählt'); }
-          if (a >= LAMPE) lage.classList.add('gruen');
         }, function () {
           auftaktLaeuft = false;
-          setTimeout(function () { if (meins === b._auftakt) { du.classList.remove('an'); p.classList.add('an'); lageText.textContent = 'Alles paletti'; } }, 1300);
+          setTimeout(function () { if (meins === b._auftakt) lage.classList.add('an'); }, 400);
         });
       }, 1500);
     }

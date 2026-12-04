@@ -69,19 +69,14 @@ html.bewegt .lauf .buehne { width: min(100%, 520px, calc(100svh - 300px)); margi
 .zettel-text { display: none; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 46%; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--lichtpunkt); font-size: clamp(17px, 2.3vw, 26px); line-height: 1.15; pointer-events: none; transition: opacity .25s ease-out; }
 html.bewegt .zettel-text { display: block; }
 .zettel-text small { display: block; margin-top: 6px; font-family: var(--sans); font-style: normal; font-weight: 400; font-size: .62em; opacity: .85; }
-.blase { position: absolute; max-width: 250px; padding: 10px 14px; background: var(--karte); border: 1px solid var(--linie); border-radius: 14px 14px 14px 4px; font-size: 15px; line-height: 1.35; transform-origin: left bottom; transition: opacity .3s var(--aus), transform .3s var(--aus); }
-html.js.bewegt .blase:not(.an) { opacity: 0; transform: translateY(8px) scale(.97); }
-html:not(.bewegt) .blase-du { display: none; }
-.blase-du { right: -4%; top: 6%; background: var(--blase-du); border-color: transparent; border-radius: 14px 14px 4px 14px; transform-origin: right bottom; }
-.blase-p { left: -6%; bottom: 4%; }
 .lage { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--leise); white-space: nowrap; transition: opacity .3s ease-out; }
 html.bewegt .lage:not(.an) { opacity: 0; }
 .lampe { flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--lampe-aus); transition: background .2s; }
 .gruen .lampe, .lampe.gruen { background: var(--lampe); }
 html.bewegt .lauf .buehne { cursor: pointer; }
 /* Im Lauf (ab Schritt 1) treten die Blasen des Auftakts ab, der Chat unter der Bühne übernimmt */
-.lauf .buehne > .blase, .lauf .buehne > .lage { transition: opacity .3s var(--aus), transform .3s var(--aus); }
-html.bewegt .lauf.im-lauf .buehne > .blase, html.bewegt .lauf.im-lauf .buehne > .lage { opacity: 0; transform: translateY(8px) scale(.97); pointer-events: none; }
+.lauf .buehne > .lage { transition: opacity .3s var(--aus), transform .3s var(--aus); }
+html.bewegt .lauf.im-lauf .buehne > .lage { opacity: 0; transform: translateY(8px) scale(.97); pointer-events: none; }
 
 /* Die vier Schritte: jeder Schritt zieht durch die Mitte, dort steht Polpino im passenden Bild */
 .schritte-block { padding-top: 56px; padding-bottom: 64px; border-top: 1px solid var(--linie); }
@@ -241,9 +236,7 @@ html.js.bewegt .zettel-ruf:not(.an) { opacity: 0; }
   html.bewegt .schritte li:last-child { min-height: 48svh; }
   html.bewegt .schritte li > div { top: var(--oben, 50svh); padding-top: 22px; background: var(--papier) url("../start/img/papier.webp"); background-size: 256px; background-blend-mode: multiply; }
   html.bewegt .schritte b { font-size: 22px; } html.bewegt .schritte span { font-size: 16px; }
-  .blase { font-size: 13px; max-width: 190px; padding: 8px 11px; }
-  .blase-du { right: -6%; top: -2%; } .blase-p { left: -6%; bottom: -4%; }
-  .lage { left: auto; right: 0; transform: none; bottom: -30px; }
+  .lage { bottom: -26px; }
   .chat { min-height: 104px; }
   .schritte-block h2 { font-size: 26px; }
   .arme { padding-top: 64px; }
