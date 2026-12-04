@@ -136,73 +136,84 @@
     <h2 id="t-lernt">Polpino lernt dazu. Mit dir.</h2>
     <p class="vorspann">Alles Halbgefaltete wartet auf Tester. Was ihr braucht, bleibt.</p>
     <ul class="legende" aria-label="Was die Faltung bedeutet">
-      <li><img src="start2/img/falt-2.webp" width="120" height="120" loading="lazy" alt=""><span><b>läuft</b>für alle Tester an</span></li>
-      <li><img src="start2/img/falt-1.webp" width="120" height="120" loading="lazy" alt=""><span><b>im Test</b>gebaut, wir schalten dich frei</span></li>
-      <li><img src="start2/img/falt-0.webp" width="120" height="120" loading="lazy" alt=""><span><b>geplant</b>noch ein flaches Blatt, kein Datum</span></li>
+      <li><img src="start2/img/neu-schiff-ende.webp" width="320" height="320" loading="lazy" alt=""><span><b>läuft</b>für alle Tester an</span></li>
+      <li><img src="start2/img/neu-schiff-halb.webp" width="320" height="320" loading="lazy" alt=""><span><b>im Test</b>gebaut, wir schalten dich frei</span></li>
+      <li><img src="start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""><span><b>geplant</b>noch ein flaches Blatt, kein Datum</span></li>
     </ul>
     <p class="zahlen">8 Tester seit dem 30. November 2026.</p>
 
     <div class="gruppe">
-      <h3><img src="start2/img/falt-1.webp" width="88" height="88" loading="lazy" alt="">Im Test</h3>
-      <ul class="funktionen">
-        <li><h3>Rückfrage im Chat</h3><p>Polpino fragt dich kurz, noch während er telefoniert.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Rückfrage im Chat">Will ich testen</a></li>
-        <li><h3>Warteschleife, dann verbinden</h3><p>Ist ein Mensch dran, verbindet er dich.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Verbinden aus der Warteschleife">Will ich testen</a></li>
-        <li><h3>Auftrag diktieren</h3><p>Ruf Polpino an und sag ihm den Auftrag.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Auftrag diktieren">Will ich testen</a></li>
-        <li><h3>Tonarten</h3><p>Sachlich, persönlich oder mit einem Spruch.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Tonarten">Will ich testen</a></li>
-        <li><h3>Brief fotografieren</h3><p>Polpino liest den Brief und ruft an.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Brief fotografieren">Will ich testen</a></li>
-        <li><h3>Wie letztes Mal</h3><p>Polpino kennt den letzten Auftrag.</p><p class="mission">«Physio wie immer.»</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Wie letztes Mal">Will ich testen</a></li>
-        <li><h3>Im Ausland</h3><p>Polpino ruft in der Landessprache an.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Im Ausland">Will ich testen</a></li>
-        <li><h3>Deutschland</h3><p>Eine eigene Hamburger Nummer.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Deutschland">Will ich testen</a></li>
+      <h3>Im Test</h3>
+      <p class="klein" id="falt-tipp">Tipp einen Zettel an, er faltet sich weiter.</p>
+      <ul class="funktionen" id="halb-reihe">
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-blasen.bin" data-halb="0.42" aria-label="Rückfrage im Chat: weiterfalten"><img class="stand" src="start2/img/neu-blasen-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Rückfrage im Chat</h3><p>Polpino fragt dich kurz, noch während er telefoniert.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Rückfrage im Chat">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-hoerer.bin" data-halb="0.42" aria-label="Warteschleife, dann verbinden: weiterfalten"><img class="stand" src="start2/img/neu-hoerer-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Warteschleife, dann verbinden</h3><p>Ist ein Mensch dran, verbindet er dich.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Verbinden aus der Warteschleife">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-mikro.bin" data-halb="0.42" aria-label="Auftrag diktieren: weiterfalten"><img class="stand" src="start2/img/neu-mikro-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Auftrag diktieren</h3><p>Ruf Polpino an und sag ihm den Auftrag.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Auftrag diktieren">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-note.bin" data-halb="0.36" aria-label="Tonarten: weiterfalten"><img class="stand" src="start2/img/neu-note-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Tonarten</h3><p>Sachlich, persönlich oder mit einem Spruch.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Tonarten">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-kamera.bin" data-halb="0.48" aria-label="Brief fotografieren: weiterfalten"><img class="stand" src="start2/img/neu-kamera-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Brief fotografieren</h3><p>Polpino liest den Brief und ruft an.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Brief fotografieren">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-wieder.bin" data-halb="0.48" aria-label="Wie letztes Mal: weiterfalten"><img class="stand" src="start2/img/neu-wieder-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Wie letztes Mal</h3><p>Polpino kennt den letzten Auftrag.</p><p class="mission">«Physio wie immer.»</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Wie letztes Mal">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-globus.bin" data-halb="0.42" aria-label="Im Ausland: weiterfalten"><img class="stand" src="start2/img/neu-globus-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Im Ausland</h3><p>Polpino ruft in der Landessprache an.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Im Ausland">Will ich testen</a></li>
+        <li><button type="button" class="falter buehne" data-film="start2/film/neu-schiff.bin" data-halb="0.42" aria-label="Deutschland: weiterfalten"><img class="stand" src="start2/img/neu-schiff-halb.webp" width="320" height="320" loading="lazy" alt=""><canvas width="320" height="320" aria-hidden="true"></canvas></button><h3>Deutschland</h3><p>Eine eigene Hamburger Nummer.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Deutschland">Will ich testen</a></li>
       </ul>
     </div>
 
     <div class="gruppe">
-      <h3><img src="start2/img/falt-0.webp" width="88" height="88" loading="lazy" alt="">Geplant</h3>
+      <h3>Geplant</h3>
       <ul class="funktionen">
-        <li><h3>Mithören in deiner Sprache</h3><p>Du hörst mit, in deiner Sprache.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Mithören in deiner Sprache">Will ich testen</a></li>
-        <li><h3>Polpino in Claude und ChatGPT</h3><p>Dein Polpino als Werkzeug. Das Ja bleibt in WhatsApp.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Claude und ChatGPT">Will ich testen</a></li>
-        <li><h3>Hamburger Stimme</h3><p>Eine Stimme mit Hamburger Schnack.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Hamburger Stimme">Will ich testen</a></li>
+        <li><span class="falter flach"><img src="start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""></span><h3>Mithören in deiner Sprache</h3><p>Du hörst mit, in deiner Sprache.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Mithören in deiner Sprache">Will ich testen</a></li>
+        <li><span class="falter flach"><img src="start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""></span><h3>Polpino in Claude und ChatGPT</h3><p>Dein Polpino als Werkzeug. Das Ja bleibt in WhatsApp.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Claude und ChatGPT">Will ich testen</a></li>
+        <li><span class="falter flach"><img src="start2/img/blatt.webp" width="320" height="320" loading="lazy" alt=""></span><h3>Hamburger Stimme</h3><p>Eine Stimme mit Hamburger Schnack.</p><a class="testen" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="Hamburger Stimme">Will ich testen</a></li>
       </ul>
     </div>
     <p class="klein schluss-satz">Geplant heisst nicht versprochen. Ein Datum nennen wir erst, wenn etwas läuft.</p>
   </section>
 
-  <!-- 6. Warum Alpha und Vertrauen -->
+  <!-- 6. Warum Alpha und drei Regeln -->
   <section class="alpha rand" aria-labelledby="t-alpha">
     <div>
       <h2 id="t-alpha">Warum Alpha?</h2>
-      <dl class="fragen">
-        <dt>Warum jetzt schon?</dt><dd>Polpino lernt nur am Telefon. Ein echter Anruf zeigt mehr als ein Monat im Labor.</dd>
-        <dt>Was läuft heute?</dt><dd>Die acht Arme, die Akte, der Termin zum Antippen, der Öffnungs-Check und Mundart am Telefon.</dd>
-        <dt>Was kommt?</dt><dd>Alles mit halb gefaltetem Zeichen ist gebaut. Ein Datum versprechen wir nicht.</dd>
-        <dt>Was kostet der Test?</dt><dd>Nichts.</dd>
-        <dt>Wie redest du mit?</dt><dd>Schreib «Feedback:» vor deine Nachricht oder tipp 👎 unter ein Ergebnis. Dominic liest die Chats der Tester mit deiner Einwilligung mit und antwortet werktags innert 24 Stunden.</dd>
-      </dl>
+      <div class="fragen">
+        <details open><summary>Warum jetzt schon?</summary><p>Polpino lernt nur am Telefon. Ein echter Anruf zeigt mehr als ein Monat im Labor.</p></details>
+        <details><summary>Was läuft heute?</summary><p>Die acht Arme, die Akte, der Termin zum Antippen, der Öffnungs-Check und Mundart am Telefon.</p></details>
+        <details><summary>Was kommt?</summary><p>Alles Halbgefaltete ist gebaut. Ein Datum versprechen wir nicht.</p></details>
+        <details><summary>Was kostet der Test?</summary><p>Nichts.</p></details>
+        <details><summary>Wie redest du mit?</summary><p>Schreib «Feedback:» vor deine Nachricht oder tipp 👎 unter ein Ergebnis. Dominic liest die Chats der Tester mit deiner Einwilligung mit und antwortet werktags innert 24 Stunden.</p></details>
+      </div>
     </div>
-    <ul class="stempel" aria-label="Drei Regeln">
-      <li>Nichts ohne dein Ja.</li>
-      <li>Kein Ton aufgenommen.</li>
-      <li>Gibt sich nie als Mensch aus.</li>
-    </ul>
+    <div class="regeln">
+      <div class="buehne" id="b-stempel" data-film="start2/film/stempel.bin" data-druck="0.46 0.77 0.92">
+        <img class="stand" src="start2/img/stempel-ende.webp" width="480" height="480" loading="lazy" alt="Polpino hält einen kleinen Stempel aus Papier.">
+        <canvas width="480" height="480" aria-hidden="true"></canvas>
+      </div>
+      <ul class="stempel" id="stempel" aria-label="Drei Regeln">
+        <li>Nichts ohne dein Ja.</li>
+        <li>Kein Ton aufgenommen.</li>
+        <li>Gibt sich nie als Mensch aus.</li>
+      </ul>
+    </div>
   </section>
 
-  <!-- 7. Logbuch und Schluss -->
-  <section class="ende rand" aria-labelledby="t-log">
-    <div>
-      <h2 id="t-log">Logbuch.</h2>
-      <p class="vorspann">Was Tester melden, landet hier.</p>
-      <ol class="logbuch">
-        <li><time datetime="2026-12-03">3.12.</time><span>Tonarten am Telefon, im Test.</span></li>
-        <li><time datetime="2026-11-30">30.11.</time><span>Akte für alle Tester.</span></li>
-        <li><time datetime="2026-11-29">29.11.</time><span>Ein Easter Egg. Wunsch eines Testers.</span></li>
-        <li><time datetime="2026-11-28">28.11.</time><span>Anruf abgeben.</span></li>
-      </ol>
+  <!-- 7. Logbuch als Abreisskalender -->
+  <section class="log rand" aria-labelledby="t-log">
+    <h2 id="t-log">Logbuch.</h2>
+    <p class="vorspann">Was Tester melden, landet hier.</p>
+    <ol class="kalender">
+      <li><time datetime="2026-12-03">3.12.</time><span>Tonarten am Telefon, im Test.</span></li>
+      <li><time datetime="2026-11-30">30.11.</time><span>Akte für alle Tester.</span></li>
+      <li><time datetime="2026-11-29">29.11.</time><span>Ein Easter Egg. Wunsch eines Testers.</span></li>
+      <li><time datetime="2026-11-28">28.11.</time><span>Anruf abgeben.</span></li>
+    </ol>
+  </section>
+
+  <!-- 8. Schluss: Polpino faltet sich zurück zum Zettel -->
+  <section class="schluss rand" aria-labelledby="t-schluss">
+    <div class="buehne" id="b-schluss" data-film="start2/film/auftakt.bin">
+      <img class="stand" src="start2/img/zettel.webp" width="520" height="520" loading="lazy" alt="">
+      <canvas width="520" height="520" aria-hidden="true"></canvas>
+      <p class="zettel-ruf" id="zettel-ruf">Schreib deinen Zettel.</p>
     </div>
-    <div class="schluss">
-      <img src="sticker/sticker-alles-paletti.webp" width="512" height="512" loading="lazy" alt="Polpino winkt, um ihn herum drei gelbe Sterne.">
-      <p class="steuer">Nur die Steuererklärung bleibt bei dir.</p>
-      <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Per WhatsApp Alpha-Tester werden <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
-    </div>
+    <h2 class="steuer" id="t-schluss">Nur die Steuererklärung bleibt bei dir.</h2>
+    <a class="weiter" href="https://wa.me/41445055667?text=Hey%20Polpino%2C%20ich%20will%20auf%20die%20Warteliste%21%20%F0%9F%90%99" rel="noopener" data-wunsch="">Per WhatsApp Alpha-Tester werden <svg aria-hidden="true" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l6 6-6 6"/></svg></a>
   </section>
 </main>
 

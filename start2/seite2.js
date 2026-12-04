@@ -73,18 +73,21 @@
       buehne.classList.add('laeuft');
     }, function () {});
   }
-  /* Spielt einen Film einmal ab (24 Bilder je Sekunde, geteilt durch den Schritt der Folge). */
-  function spiele(buehne, f, fps, jedesBild, fertig) {
+  /* Spielt eine Folge von Bildnummern ab (fps Bilder je Sekunde). */
+  function folge(buehne, f, liste, fps, jedesBild, fertig) {
     var lauf = (buehne._lauf = (buehne._lauf || 0) + 1), start = null;
     (function schritt(jetzt) {
       if (buehne._lauf !== lauf) return;
       if (start === null) start = jetzt;
-      var i = Math.min(f.n - 1, Math.floor((jetzt - start) / (1000 / fps)));
-      zeige(buehne, f, i);
-      if (jedesBild) jedesBild(i);
-      if (i < f.n - 1) requestAnimationFrame(schritt); else if (fertig) fertig();
+      var k = Math.min(liste.length - 1, Math.floor((jetzt - start) / (1000 / fps)));
+      zeige(buehne, f, liste[k]);
+      if (jedesBild) jedesBild(liste[k], k);
+      if (k < liste.length - 1) requestAnimationFrame(schritt); else if (fertig) fertig();
     })(performance.now());
   }
+  function reihe(von, bis) { var l = [], i, d = von <= bis ? 1 : -1; for (i = von; i !== bis + d; i += d) l.push(i); return l; }
+  /* Spielt einen Film einmal von vorn bis hinten ab. */
+  function spiele(buehne, f, fps, jedesBild, fertig) { folge(buehne, f, reihe(0, f.n - 1), fps, jedesBild, fertig); }
   function sichtbar(el, rand, einmal, tu) {
     if (!('IntersectionObserver' in window)) { tu(); return; }
     var io = new IntersectionObserver(function (e) {
@@ -200,6 +203,62 @@
     if (!b || !bewegt) return;
     var f = film(b.getAttribute('data-film'));
     function los() { f.laden().then(function () { spiele(b, f, 12); }, function () {}); }
+    sichtbar(b, '0px 0px -25% 0px', true, los);
+    b.addEventListener('click', los);
+  })();
+
+  /* ---------- 5. Lernt dazu: halb gefaltete Zettel falten sich beim Antippen fertig und wieder zurück ---------- */
+  (function () {
+    if (!bewegt) return;
+    var HALB = 0.42; /* Anteil des Clips, bei dem «im Test» stehen bleibt; je Zettel in data-halb, gleiches Bild wie das Standbild */
+    Array.prototype.forEach.call(document.querySelectorAll('button.falter[data-film]'), function (b) {
+      var f = film(b.getAttribute('data-film'));
+      var anteil = parseFloat(b.getAttribute('data-halb')) || HALB;
+      function halb() { return Math.round(anteil * (f.n - 1)); }
+      function pendel() {
+        f.laden().then(function () {
+          var h = halb(), l = reihe(h, f.n - 1), i;
+          for (i = 0; i < 10; i++) l.push(f.n - 1); /* kurz fertig stehen lassen */
+          folge(b, f, l.concat(reihe(f.n - 1, h)), 16);
+        }, function () {});
+      }
+      b.addEventListener('click', pendel);
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) b.addEventListener('mouseenter', pendel);
+    });
+  })();
+
+  /* ---------- 6. Stempel: Polpino stempelt, die drei Regeln landen nacheinander ---------- */
+  (function () {
+    var b = document.getElementById('b-stempel'), liste = document.getElementById('stempel');
+    if (!b || !liste || !bewegt) return;
+    var regeln = Array.prototype.slice.call(liste.children), f = film(b.getAttribute('data-film'));
+    var DRUCK = (b.getAttribute('data-druck') || '0.3 0.55 0.8').split(' ').map(parseFloat); /* Anteile des Clips, bei denen der Stempel aufsetzt */
+    liste.classList.add('wartet');
+    function los() {
+      regeln.forEach(function (li) { li.classList.remove('an'); });
+      f.laden().then(function () {
+        spiele(b, f, 12, function (i) {
+          var a = i / (f.n - 1);
+          regeln.forEach(function (li, k) { if (a >= DRUCK[k]) li.classList.add('an'); });
+        }, function () { regeln.forEach(function (li) { li.classList.add('an'); }); });
+      }, function () { liste.classList.remove('wartet'); });
+    }
+    sichtbar(liste, '0px 0px -20% 0px', true, los);
+    b.addEventListener('click', los);
+  })();
+
+  /* ---------- 8. Schluss: Polpino faltet sich zurück zum Zettel vom Anfang ---------- */
+  (function () {
+    var b = document.getElementById('b-schluss'), ruf = document.getElementById('zettel-ruf');
+    if (!b || !bewegt) return;
+    var f = film(b.getAttribute('data-film'));
+    function los() {
+      ruf.classList.remove('an');
+      f.laden().then(function () {
+        zeige(b, f, f.n - 1);
+        setTimeout(function () { folge(b, f, reihe(f.n - 1, 0), 14, null, function () { ruf.classList.add('an'); }); }, 700);
+      }, function () { ruf.classList.add('an'); });
+    }
     sichtbar(b, '0px 0px -25% 0px', true, los);
     b.addEventListener('click', los);
   })();
