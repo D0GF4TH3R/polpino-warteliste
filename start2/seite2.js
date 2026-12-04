@@ -34,17 +34,26 @@
     });
     return f.lade;
   };
+  /* Entpackt wird nur, was gebraucht wird; höchstens MERKE Bilder je Film bleiben im Speicher (Handys). */
+  var MERKE = 18;
   Film.prototype.bild = function (i) {
     var f = this;
     if (!f.bilder[i]) {
       var blob = new Blob([f.buf.slice(f.vers[i], f.vers[i + 1])], { type: 'image/webp' });
       f.bilder[i] = window.createImageBitmap ? createImageBitmap(blob) : new Promise(function (ok, nein) {
-        var im = new Image(); im.onload = function () { ok(im); }; im.onerror = nein; im.src = URL.createObjectURL(blob);
+        var im = new Image(), u = URL.createObjectURL(blob);
+        im.onload = function () { URL.revokeObjectURL(u); ok(im); }; im.onerror = nein; im.src = u;
       });
+      f.reihe = f.reihe || []; f.reihe.push(i);
+      while (f.reihe.length > MERKE) {
+        var alt = f.reihe.shift();
+        if (f.bilder[alt]) { f.bilder[alt].then(function (b) { if (b.close) b.close(); }, function () {}); f.bilder[alt] = null; }
+      }
     }
     return f.bilder[i];
   };
-  Film.prototype.alle = function () { var p = [], i; for (i = 0; i < this.n; i++) p.push(this.bild(i)); return Promise.all(p); };
+  /* Die nächsten Bilder schon entpacken, damit Abspielen und Scrollen nicht stocken. */
+  Film.prototype.voraus = function (i, wie) { for (var k = 1; k <= (wie || 3); k++) if (i + k < this.n) this.bild(i + k); };
   function film(url) { return filme[url] || (filme[url] = new Film(url)); }
 
   /* Zeichnet Bild i auf die Bühne. Nur das zuletzt verlangte Bild wird gezeichnet (kein Zurückspringen beim Scrollen). */
@@ -56,10 +65,10 @@
     c._soll = marke;
     f.bild(i).then(function (b) {
       if (c._soll !== marke) return;
+      f.voraus(i);
       if (c.width !== b.width) { c.width = b.width; c.height = b.height; }
       var x = c.getContext('2d');
-      x.clearRect(0, 0, c.width, c.height);
-      x.drawImage(b, 0, 0);
+      try { x.clearRect(0, 0, c.width, c.height); x.drawImage(b, 0, 0); } catch (e) { return; } /* Bild schon wieder freigegeben */
       c._ist = marke;
       buehne.classList.add('laeuft');
     }, function () {});
@@ -110,7 +119,7 @@
         });
       }, 1500);
     }
-    f.laden().then(function () { return f.alle(); }).then(ablauf, function () { wurzel.classList.remove('bewegt'); });
+    f.laden().then(function () { return f.bild(0); }).then(ablauf, function () { wurzel.classList.remove('bewegt'); });
     b.addEventListener('click', function () { if (f.n) ablauf(); });
   })();
 
@@ -142,7 +151,7 @@
     function anstoss() { if (!wartet) { wartet = true; requestAnimationFrame(rolle); } }
     setze(0);
     sichtbar(abschnitt, '150% 0px', true, function () {
-      Promise.all(fs.map(function (f) { return f.laden(); })).then(function () { geladen = true; rolle(); fs.forEach(function (f) { f.alle(); }); }, function () {});
+      Promise.all(fs.map(function (f) { return f.laden(); })).then(function () { geladen = true; rolle(); }, function () {});
     });
     window.addEventListener('scroll', anstoss, { passive: true });
     window.addEventListener('resize', anstoss);
