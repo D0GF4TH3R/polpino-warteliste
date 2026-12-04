@@ -53,13 +53,19 @@ h3 { font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 
 .buehne.laeuft > canvas { opacity: 1; }
 .buehne.laeuft > img.stand { opacity: 0; }
 
-/* 0. Auftakt */
-.auftakt { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: min(84svh, 740px); padding-top: 8px; padding-bottom: 48px; }
+/* 0 und 1. Auftakt und Auftrag am Scrollrad: eine Bühne rechts bleibt stehen, links zieht der Text vorbei (66, Abschnitt 15) */
+.lauf-raster { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.auftakt { display: flex; flex-direction: column; justify-content: center; min-height: min(84svh, 740px); padding-top: 8px; padding-bottom: 48px; }
+html.bewegt .auftakt { min-height: 100svh; padding-top: 0; padding-bottom: 6svh; }
+.lauf-rechts { display: grid; align-content: start; justify-items: center; padding-top: 24px; }
+html.bewegt .lauf-rechts { position: sticky; top: 0; height: 100svh; align-content: center; padding-top: 0; }
+.lauf-mitte { position: relative; width: 100%; display: grid; justify-items: center; gap: 16px; }
 h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(38px, 5.4vw, 70px); line-height: 1.02; letter-spacing: -0.012em; margin-bottom: 20px; text-wrap: balance; }
 h1 .zwei { color: var(--rauchblau); }
 .auftakt .satz { font-family: var(--serif); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.4; max-width: 30ch; margin-bottom: 26px; }
 .auftakt .unter-knopf { margin-top: 10px; }
-.auftakt .buehne { width: min(100%, 540px); justify-self: center; }
+.lauf .buehne { width: min(100%, 540px); }
+html.bewegt .lauf .buehne { width: min(100%, 520px, calc(100svh - 300px)); margin-bottom: 128px; }
 .zettel-text { display: none; position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 46%; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--lichtpunkt); font-size: clamp(17px, 2.3vw, 26px); line-height: 1.15; pointer-events: none; transition: opacity .25s ease-out; }
 html.bewegt .zettel-text { display: block; }
 .zettel-text small { display: block; margin-top: 6px; font-family: var(--sans); font-style: normal; font-weight: 400; font-size: .62em; opacity: .85; }
@@ -72,29 +78,34 @@ html:not(.bewegt) .blase-du { display: none; }
 html.bewegt .lage:not(.an) { opacity: 0; }
 .lampe { flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--lampe-aus); transition: background .2s; }
 .gruen .lampe, .lampe.gruen { background: var(--lampe); }
-html.bewegt .auftakt .buehne { cursor: pointer; }
+html.bewegt .lauf .buehne { cursor: pointer; }
+/* Im Lauf (ab Schritt 1) treten die Blasen des Auftakts ab, der Chat unter der Bühne übernimmt */
+.lauf .buehne > .blase, .lauf .buehne > .lage { transition: opacity .3s var(--aus), transform .3s var(--aus); }
+html.bewegt .lauf.im-lauf .buehne > .blase, html.bewegt .lauf.im-lauf .buehne > .lage { opacity: 0; transform: translateY(8px) scale(.97); pointer-events: none; }
 
-/* 1. Ein Auftrag am Scrollrad */
-.film { position: relative; border-top: 1px solid var(--linie); }
-html.bewegt .film { height: 430vh; }
-.film-halt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
-html.bewegt .film-halt { position: sticky; top: 0; height: 100svh; padding-top: 0; padding-bottom: 0; }
+/* Die vier Schritte: jeder Schritt zieht durch die Mitte, dort steht Polpino im passenden Bild */
+.schritte-block { padding-top: 56px; padding-bottom: 64px; border-top: 1px solid var(--linie); }
+html.bewegt .schritte-block { padding-top: 14svh; padding-bottom: 34svh; border-top: 0; }
 .schritte { display: grid; gap: 18px; margin-top: 28px; counter-reset: s; }
-.schritte li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: s; transition: opacity .25s ease-out; }
-html.bewegt .schritte li { opacity: .3; }
+html.bewegt .schritte { gap: 0; margin-top: 0; }
+.schritte li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; counter-increment: s; transition: opacity .3s ease-out; }
+html.bewegt .schritte li { padding: 21svh 0; opacity: .28; }
 html.bewegt .schritte li.an { opacity: 1; }
 .schritte li::before { content: counter(s); width: 30px; height: 30px; border: 1.5px solid var(--rauchblau); border-radius: 999px; display: grid; place-items: center; font-family: var(--serif); font-weight: 800; font-size: 15px; color: var(--rauchblau); }
 .schritte b { display: block; font-family: var(--serif); font-weight: 800; font-size: 21px; line-height: 1.2; }
+html.bewegt .schritte b { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.12; margin-bottom: 6px; }
 .schritte span { color: var(--leise); font-size: 16px; }
-.fortschritt { margin-top: 28px; height: 2px; max-width: 360px; background: var(--linie); position: relative; }
-.fortschritt i { position: absolute; inset: 0; background: var(--lila); transform-origin: left; transform: scaleX(0); }
-html:not(.bewegt) .fortschritt { display: none; }
-.film-rechts { display: grid; justify-items: center; gap: 4px; }
-.film-rechts .buehne { width: min(100%, 440px, 52svh); }
-.film-rechts .buehne > img.sticker { display: none; position: absolute; inset: 6%; width: 88%; height: 88%; }
-.film-rechts .buehne.fertig > img.sticker { display: block; }
-.film-rechts .buehne.fertig > canvas, .film-rechts .buehne.fertig > img.stand { opacity: 0; }
+html.bewegt .schritte span { font-size: 18px; display: block; max-width: 34ch; }
+html.bewegt .schritte li::before { margin-top: 4px; }
 .chat { width: min(100%, 380px); min-height: 118px; display: grid; }
+html.bewegt .lauf .chat { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); min-height: 112px; align-content: start; }
+/* Ohne Bewegung (ohne Skript, reduzierte Bewegung): Auftakt und Bühne oben, die Schritte mit dem ganzen Chat darunter */
+html:not(.bewegt) .lauf-text, html:not(.bewegt) .lauf-rechts, html:not(.bewegt) .lauf-mitte { display: contents; }
+html:not(.bewegt) .lauf-raster { align-items: center; }
+html:not(.bewegt) .auftakt { grid-column: 1; grid-row: 1; }
+html:not(.bewegt) .lauf .buehne { grid-column: 2; grid-row: 1; justify-self: center; }
+html:not(.bewegt) .schritte-block { grid-column: 1; grid-row: 2; }
+html:not(.bewegt) .lauf .chat { grid-column: 2; grid-row: 2; justify-self: center; }
 .chat > div { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; transition: opacity .25s var(--aus), transform .25s var(--aus); }
 html.bewegt .chat > div { grid-area: 1 / 1; }
 html.js.bewegt .chat > div:not(.an) { opacity: 0; transform: translateY(6px); pointer-events: none; }
@@ -207,18 +218,27 @@ html.js.bewegt .zettel-ruf:not(.an) { opacity: 0; }
 .fuss { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--linie); font-size: 14px; color: var(--leise); }
 
 @media (max-width: 899px) {
-  .auftakt { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 56px; }
-  .auftakt .buehne { order: -1; width: min(86%, 380px); margin-bottom: 40px; }
+  .lauf-raster { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lauf-rechts { order: -1; padding-top: 8px; }
+  html:not(.bewegt) .lauf .buehne { grid-column: 1; grid-row: 1; }
+  html:not(.bewegt) .auftakt { grid-column: 1; grid-row: 2; }
+  html:not(.bewegt) .schritte-block { grid-column: 1; grid-row: 3; }
+  html:not(.bewegt) .lauf .chat { grid-column: 1; grid-row: 4; padding-bottom: 56px; }
+  .auftakt, html.bewegt .auftakt { min-height: 0; padding-top: 32px; padding-bottom: 56px; }
+  .lauf .buehne { width: min(86%, 380px); }
+  /* Handy: Polpino klebt oben, der Text zieht darunter durch */
+  html.bewegt .lauf-rechts { height: auto; z-index: 5; padding: 6px 0 10px; align-content: start;
+    background: var(--papier) url("../start/img/papier.webp"); background-size: 256px; background-blend-mode: multiply; border-bottom: 1px solid var(--linie); }
+  html.bewegt .lauf .buehne { width: min(66%, 270px, 34svh); margin-bottom: 0; }
+  html.bewegt .lauf .chat { position: static; transform: none; min-height: 104px; }
+  html.bewegt .schritte-block { padding-top: 6svh; padding-bottom: 20svh; }
+  html.bewegt .schritte li { padding: 16svh 0; }
+  html.bewegt .schritte b { font-size: 22px; } html.bewegt .schritte span { font-size: 16px; }
   .blase { font-size: 13px; max-width: 190px; padding: 8px 11px; }
   .blase-du { right: -6%; top: -2%; } .blase-p { left: -6%; bottom: -4%; }
   .lage { left: auto; right: 0; transform: none; bottom: -30px; }
-  .film-halt { grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: center; }
-  .film-rechts { order: -1; }
-  .film-rechts .buehne { width: min(64%, 260px, 34svh); }
   .chat { min-height: 104px; }
-  .schritte { gap: 10px; margin-top: 14px; } .schritte b { font-size: 18px; } .schritte span { font-size: 14px; }
-  .film h2 { font-size: 26px; }
-  .fortschritt { margin-top: 14px; }
+  .schritte-block h2 { font-size: 26px; }
   .arme { padding-top: 64px; }
   .arme-raster { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
   .zettel-reihe { gap: 14px 10px; }
