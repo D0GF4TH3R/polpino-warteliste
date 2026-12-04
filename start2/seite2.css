@@ -229,7 +229,9 @@ html.js.bewegt .zettel-ruf:not(.an) { opacity: 0; }
   /* Handy: Polpino klebt oben, der Text zieht darunter durch */
   html.bewegt .lauf-rechts { height: auto; z-index: 5; padding: 6px 0 10px; align-content: start;
     background: var(--papier) url("../start/img/papier.webp"); background-size: 256px; background-blend-mode: multiply; border-bottom: 1px solid var(--linie); }
-  html.bewegt .lauf .buehne { width: min(66%, 270px, 34svh); margin-bottom: 0; }
+  /* Handy: Polpino grösser; im Auftakt steht er mittig im klebenden Kasten, ab Schritt 1 rückt er hoch und der Chat erscheint darunter (66, Abschnitt 18) */
+  html.bewegt .lauf .buehne { width: min(80%, 340px, 42svh); margin-bottom: 0; transform: translateY(60px); transition: transform .45s var(--aus); }
+  html.bewegt .lauf.im-lauf .buehne { transform: none; }
   html.bewegt .lauf .chat { position: static; transform: none; min-height: 104px; }
   html.bewegt .schritte-block { padding-top: 6svh; padding-bottom: 20svh; }
   html.bewegt .schritte li { min-height: 58svh; }
